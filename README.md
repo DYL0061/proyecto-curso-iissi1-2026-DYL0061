@@ -678,7 +678,14 @@ TrabajosAreas(
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+
+Para la transformación de nuestro modelo conceptual en un modelo relacional, hemos optado por crear una relación para cada clase dentro de las jerarquías.<br>
+Esta metodología es la que nos ofrece un mejor control y seguimiento de la información dentro de nuestra base de datos. Al compartir el mismo ID la clase principal que las subclases, se facilita la búsqueda de información. Y al estar cada una encapsulada, las demás relaciones podrán estar unidas únicamente a la información necesaria, y obviar el resto, evitando errores.<br>
+Entre otras opciones barajadas, estaban crear una relación por cada subclase concreta, la cual descartamos por tener jerarquías anidadas. Con esta simplificación, resultaba más costoso poder acceder y trabajar con clases intermedias, y de estas dependían muchas otras relaciones.<br>
+Otra opción fue crear una única relación para toda la jerarquía. Esta opción era la más simple de implementar, pero la que más recursos requería. Al resultar en una relación con una intención muy variada, en la que pocos atributos eran compartidos entre las subclases de las que provenían, preveíamos que la mayoría de estos campos iban a estar vacíos, dándonos una base de datos muy dispersa.
+
+
+
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
