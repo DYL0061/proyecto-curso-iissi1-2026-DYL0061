@@ -616,7 +616,7 @@ Trabajos(
 Solicitudes(
     solicitudId PK,
     diaSolicitado,
-    estadoSolicitudId FK→EstadoSolicitud,
+    estadoSolicitudId FK→EstadosSolicitudes,
     diaDisfrutado NULL,
     motivoSolicitud,
     situacionId, FK→Solicitables
