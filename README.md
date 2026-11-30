@@ -572,40 +572,40 @@ Situaciones(
 )
 
 Solicitables(
-    situacionId PK, FK→Situaciones
+    situacionId PK FK→Situaciones
 )
 
 Vacaciones(
-    situacionId PK, FK→Solicitables,
+    situacionId PK FK→Solicitables,
     mes
 )
 
 Permisos(
-    situacionId PK, FK→Solicitables,
+    situacionId PK FK→Solicitables,
     festivoId FK→Festivos
 )
 
 Bajas(
-    situacionId PK, FK→Solicitables,
+    situacionId PK FK→Solicitables,
     duracion NULL
 )
 
 Descansos(
-    situacionId PK, FK→Situaciones
+    situacionId PK FK→Situaciones
 )
 
 Faltas(
-    situacionId PK, FK→Situaciones
+    situacionId PK FK→Situaciones
 )
 
 Licencias(
-    situacionId PK, FK→Situaciones
+    situacionId PK FK→Situaciones,
     motivo,
-    gradoId, FK→Grados
+    gradoId FK→Grados
 )
 
 Trabajos(
-    situacionId PK, FK→Situaciones
+    situacionId PK FK→Situaciones,
     festivoId FK→Festivos NULL
 )
 ```
@@ -619,8 +619,8 @@ Solicitudes(
     estadoSolicitudId FK→EstadosSolicitud,
     diaDisfrutado NULL,
     motivoSolicitud,
-    situacionId, FK→Solicitables
-    trabajadorId, FK→Trabajadores
+    situacionId FK→Solicitables,
+    trabajadorId FK→Trabajadores
 )
 
 Tarjetas(
@@ -629,9 +629,9 @@ Tarjetas(
     fechaSalida,
     horaEntrada,
     horaSalida,
-    situacionId, FK→Trabajos
-    trabajadorId, FK→Trabajadores
-    areaId, FK→Areas
+    situacionId FK→Trabajos,
+    trabajadorId FK→Trabajadores,
+    areaId FK→Areas
 )
 ```
 
@@ -640,38 +640,38 @@ Tarjetas(
 ```
 TrabajadoresSolicitables(
     trabajadorSolicitableId PK,
-    trabajadorId, FK→Trabajadores
-    situacionId, FK→Solicitables
+    trabajadorId FK→Trabajadores,
+    situacionId FK→Solicitables
 )
 
 TrabajadoresFaltas(
     trabajadoresFaltasId PK,
-    trabajadorId, FK→Trabajadores
-    situacionId, FK→Faltas
+    trabajadorId FK→Trabajadores,
+    situacionId FK→Faltas
 )
 
 TrabajadoresDescansos(
     trabajadoresDescansosId PK,
-    trabajadorId, FK→Trabajadores
-    situacionId, FK→Descansos
+    trabajadorId FK→Trabajadores,
+    situacionId FK→Descansos
 )
 
 TrabajadoresLicencias(
     trabajadoresLicenciasId PK,
-    trabajadorId, FK→Trabajadores
-    situacionId, FK→Licencias
+    trabajadorId FK→Trabajadores,
+    situacionId FK→Licencias
 )
 
 TrabajadoresTrabajos(
     trabajadoresTrabajosId PK,
-    trabajadorId, FK→Trabajadores
-    situacionId, FK→Trabajos
+    trabajadorId FK→Trabajadores,
+    situacionId FK→Trabajos
 )
 
 TrabajosAreas(
     trabajadoresAreasId PK,
-    situacionId, FK→Trabajos
-    areaId, FK→Areas
+    situacionId FK→Trabajos,
+    areaId FK→Areas
 )
 ```
 
