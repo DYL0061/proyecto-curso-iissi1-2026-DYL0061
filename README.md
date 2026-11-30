@@ -525,7 +525,7 @@ Trabajadores(
     nombre,
     apellidos,
     dni UNIQUE,
-    tipoTrabajadorId FK→TiposTrabajadores,
+    tipoTrabajadorId FK→TiposTrabajador,
     nPermisosDisfrutados NULL,
     nPermisosPendientes NULL
 )
@@ -540,7 +540,7 @@ Contratos(
 Uniformes(
     uniformeId PK,
     talla,
-    tipoUniformeId FK→TiposUniformes,
+    tipoUniformeId FK→TiposUniforme,
     trabajadorId FK→Trabajadores NULL
 )
 
@@ -616,7 +616,7 @@ Trabajos(
 Solicitudes(
     solicitudId PK,
     diaSolicitado,
-    estadoSolicitudId FK→EstadosSolicitudes,
+    estadoSolicitudId FK→EstadosSolicitud,
     diaDisfrutado NULL,
     motivoSolicitud,
     situacionId, FK→Solicitables
