@@ -501,17 +501,17 @@ También se comprueba que cada uniforme almacena su talla y tipo correspondiente
 Cada enumerado del MC pasa a ser una relación.
 
 ```
-TiposTrabajadores(
+TiposTrabajador(
     tipoTrabajadorId PK,
     nombre UNIQUE
 )
 
-EstadosSolicitudes(
+EstadosSolicitud(
     estadoSolicitudId PK,
     nombre UNIQUE
 )
 
-TiposUniformes(
+TiposUniforme(
     tipoUniformeId PK,
     nombre UNIQUE
 )
