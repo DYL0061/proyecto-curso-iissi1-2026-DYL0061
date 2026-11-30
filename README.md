@@ -373,11 +373,13 @@ Las historias de usuario se organizan atendiendo a las principales actividades d
 Como responsable de planificación quiero que el sistema funcione sobre un servidor MariaDB para cumplir los requisitos técnicos del proyecto.
 
 **R.N.F.02 Seguridad y protección de datos**
-El sistema debe garantizar la confidencialidad de la información de los empleados, impidiendo el acceso a los datos personales y laborales por parte de personas no autorizadas.
+Como encargado de personal quiero que el sistema garantice la confidencialidad de la información de los empleados para impedir el acceso a los datos personales y laborales por parte de personas no autorizadas.
 
 **R.N.F.03 Mantenibilidad**
-El sistema debe estar organizado de forma óptima para facilitar la corrección de errores, el mantenimiento y la incorporación de nuevas funcionalidades en el futuro.
+Como responsable de calidad quiero que el sistema esté organizado de forma óptima para facilitar la corrección de errores, el mantenimiento y la incorporación de nuevas funcionalidades en el futuro.
 
+**R.N.F.04 Disponibilidad**
+Como responsable de planificación quiero que el sistema esté operativo y sea accesible durante el horario laboral para poder trabajar sin interrupciones.
 
 ## 5. Modelo conceptual
 
