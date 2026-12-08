@@ -499,25 +499,6 @@ También se comprueba que cada uniforme almacena su talla y tipo correspondiente
 
 <br><br>
 
-**Enumerados** <br>
-Cada enumerado del MC pasa a ser una relación.
-
-```
-TiposTrabajador(
-    tipoTrabajadorId PK,
-    nombre UNIQUE
-)
-
-EstadosSolicitud(
-    estadoSolicitudId PK,
-    nombre UNIQUE
-)
-
-TiposUniforme(
-    tipoUniformeId PK,
-    nombre UNIQUE
-)
-```
 
 **Entidades**
 
@@ -527,7 +508,7 @@ Trabajadores(
     nombre,
     apellidos,
     dni UNIQUE,
-    tipoTrabajadorId FK→TiposTrabajador,
+    tipoTrabajador,
     nPermisosDisfrutados NULL,
     nPermisosPendientes NULL
 )
@@ -542,7 +523,7 @@ Contratos(
 Uniformes(
     uniformeId PK,
     talla,
-    tipoUniformeId FK→TiposUniforme,
+    tipoUniforme,
     trabajadorId FK→Trabajadores NULL
 )
 
@@ -618,7 +599,7 @@ Trabajos(
 Solicitudes(
     solicitudId PK,
     diaSolicitado,
-    estadoSolicitudId FK→EstadosSolicitud,
+    estadoSolicitud,
     diaDisfrutado NULL,
     motivoSolicitud,
     situacionId FK→Solicitables,
