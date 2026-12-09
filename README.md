@@ -546,7 +546,7 @@ Grados(
 )
 ```
 
-**Jerarquía Situación, Solicitable y NoSolicitable**
+**Jerarquía Situación, Solicitable y situaciones que no entran en Solicitables**
 
 ```
 Situaciones(
@@ -621,12 +621,6 @@ Tarjetas(
 **Relaciones de asociaciones [N..M]**
 
 ```
-TrabajadoresSolicitables(
-    trabajadorSolicitableId PK,
-    trabajadorId FK→Trabajadores,
-    situacionId FK→Solicitables
-)
-
 TrabajadoresFaltas(
     trabajadoresFaltasId PK,
     trabajadorId FK→Trabajadores,
@@ -643,12 +637,6 @@ TrabajadoresLicencias(
     trabajadoresLicenciasId PK,
     trabajadorId FK→Trabajadores,
     situacionId FK→Licencias
-)
-
-TrabajadoresTrabajos(
-    trabajadoresTrabajosId PK,
-    trabajadorId FK→Trabajadores,
-    situacionId FK→Trabajos
 )
 
 TrabajosAreas(

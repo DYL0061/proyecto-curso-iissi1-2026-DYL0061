@@ -194,17 +194,6 @@ CREATE TABLE Tarjetas (
 
 -- 4. ASOCIACIONES [N..M]
 
-CREATE TABLE TrabajadoresSolicitables (
-    trabajadorSolicitableId INT PRIMARY KEY AUTO_INCREMENT,
-    trabajadorId INT NOT NULL,
-    situacionId INT NOT NULL,
-    UNIQUE (trabajadorId, situacionId),
-    FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-        ON UPDATE CASCADE ON DELETE CASCADE,
-    FOREIGN KEY (situacionId) REFERENCES Solicitables(situacionId)
-        ON DELETE CASCADE
-);
-
 CREATE TABLE TrabajadoresFaltas (
     trabajadoresFaltasId INT PRIMARY KEY AUTO_INCREMENT,
     trabajadorId INT NOT NULL,
@@ -238,16 +227,6 @@ CREATE TABLE TrabajadoresLicencias (
         ON DELETE CASCADE
 );
 
-CREATE TABLE TrabajadoresTrabajos (
-    trabajadoresTrabajosId INT PRIMARY KEY AUTO_INCREMENT,
-    trabajadorId INT NOT NULL,
-    situacionId INT NOT NULL,
-    UNIQUE (trabajadorId, situacionId),
-    FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-        ON UPDATE CASCADE ON DELETE CASCADE,
-    FOREIGN KEY (situacionId) REFERENCES Trabajos(situacionId)
-        ON DELETE CASCADE
-);
 
 CREATE TABLE TrabajosAreas (
     trabajadoresAreasId INT PRIMARY KEY AUTO_INCREMENT,
