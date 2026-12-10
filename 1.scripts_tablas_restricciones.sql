@@ -1,9 +1,7 @@
 DROP TABLE IF EXISTS TrabajosAreas;
-DROP TABLE IF EXISTS TrabajadoresTrabajos;
 DROP TABLE IF EXISTS TrabajadoresLicencias;
 DROP TABLE IF EXISTS TrabajadoresDescansos;
 DROP TABLE IF EXISTS TrabajadoresFaltas;
-DROP TABLE IF EXISTS TrabajadoresSolicitables;
 DROP TABLE IF EXISTS Tarjetas;
 DROP TABLE IF EXISTS Solicitudes;
 DROP TABLE IF EXISTS Trabajos;
@@ -47,7 +45,8 @@ CREATE TABLE Contratos (
     trabajadorId INT NOT NULL,
     CHECK (fechaFin >= fechaInicio),
     FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-        ON UPDATE CASCADE ON DELETE CASCADE
+    ON UPDATE CASCADE 
+    ON DELETE CASCADE
 );
 
 CREATE TABLE Uniformes (
@@ -57,7 +56,8 @@ CREATE TABLE Uniformes (
     trabajadorId INT NULL,
     CHECK (tipoUniforme IN ('casaca', 'pantalon', 'polo', 'chaleco', 'camisa')),
     FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-        ON UPDATE CASCADE ON DELETE SET NULL
+    ON UPDATE CASCADE 
+    ON DELETE SET NULL
 );
 
 CREATE TABLE Areas (
