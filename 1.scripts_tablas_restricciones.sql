@@ -161,7 +161,7 @@ CREATE TABLE Trabajos (
 		ON DELETE CASCADE,
 	FOREIGN KEY (festivoId) REFERENCES Festivos(festivoId)
 		ON UPDATE CASCADE 
-		ON DELETE SET RESTRICT
+		ON DELETE SET NULL
 );
 
 -- 3. CLASES ASOCIATIVAS
@@ -193,6 +193,7 @@ CREATE TABLE Tarjetas (
 	situacionId INT NOT NULL,
 	trabajadorId INT NOT NULL,
 	areaId INT NOT NULL,
+	UNIQUE(trabajadorId, situacionId)
 	CHECK (
 		fechaSalida > fechaEntrada OR
 		(fechaSalida = fechaEntrada AND horaSalida > horaEntrada)
@@ -250,7 +251,7 @@ CREATE TABLE TrabajadoresLicencias (
 );
 
 CREATE TABLE TrabajosAreas (
-	trabajadoresAreasId INT PRIMARY KEY AUTO_INCREMENT,
+	trabajosAreasId INT PRIMARY KEY AUTO_INCREMENT,
 	situacionId INT NOT NULL,
 	areaId INT NOT NULL,
 	UNIQUE (situacionId, areaId),

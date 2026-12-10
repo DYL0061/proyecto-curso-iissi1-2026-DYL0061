@@ -640,7 +640,7 @@ TrabajadoresLicencias(
 )
 
 TrabajosAreas(
-    trabajadoresAreasId PK,
+    trabajosAreasId PK,
     situacionId FK→Trabajos,
     areaId FK→Areas
 )
