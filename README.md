@@ -516,7 +516,7 @@ Trabajadores(
 Contratos(
     contratoId PK,
     fechaInicio,
-    fechaFin,
+    fechaFin NULL,
     trabajadorId FK→Trabajadores
 )
 
