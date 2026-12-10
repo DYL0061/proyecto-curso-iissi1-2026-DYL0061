@@ -39,23 +39,23 @@ CREATE TABLE Trabajadores (
 );
 
 CREATE TABLE Contratos (
-	contratoId INT PRIMARY KEY AUTO_INCREMENT,
-	fechaInicio DATE NOT NULL,
-	fechaFin DATE,
-	trabajadorId INT NOT NULL,
-	CHECK (fechaFin >= fechaInicio),
-	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-		ON UPDATE CASCADE ON DELETE CASCADE
+    contratoId INT PRIMARY KEY AUTO_INCREMENT,
+    fechaInicio DATE NOT NULL,
+    fechaFin DATE,
+    trabajadorId INT NOT NULL,
+    CHECK (fechaFin >= fechaInicio),
+    FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
+        ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE Uniformes (
-	uniformeId INT PRIMARY KEY AUTO_INCREMENT,
-	talla VARCHAR(20) NOT NULL,
-	tipoUniforme VARCHAR(20) NOT NULL,
-	trabajadorId INT NULL,
-	CHECK (tipoUniforme IN ('casaca', 'pantalon', 'polo', 'chaleco', 'camisa')),
-	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-		ON UPDATE CASCADE ON DELETE SET NULL
+    uniformeId INT PRIMARY KEY AUTO_INCREMENT,
+    talla VARCHAR(20) NOT NULL,
+    tipoUniforme VARCHAR(20) NOT NULL,
+    trabajadorId INT NULL,
+    CHECK (tipoUniforme IN ('casaca', 'pantalon', 'polo', 'chaleco', 'camisa')),
+    FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
+        ON UPDATE CASCADE ON DELETE SET NULL
 );
 
 CREATE TABLE Areas (
