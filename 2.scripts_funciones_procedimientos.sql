@@ -283,7 +283,7 @@ BEGIN
 	RETURN vInicio;
 END //
 
-CREATE OR REPLACE FUNCTION fDuracionSituacion (pSituacionId INT)
+/*CREATE OR REPLACE FUNCTION fDuracionSituacion (pSituacionId INT)
 RETURNS INT
 READS SQL DATA
 BEGIN
@@ -294,7 +294,7 @@ BEGIN
 	END IF;
 	RETURN DATEDIFF(fFechaFinSituacion(pSituacionId), vInicio) + 1;
 END //
-
+*/
 CREATE OR REPLACE FUNCTION fCodigoEstadillo (pTipo VARCHAR(20))
 RETURNS CHAR(1)
 DETERMINISTIC
@@ -323,25 +323,11 @@ BEGIN
 	END;
 END //
 
-CREATE OR REPLACE FUNCTION fNumeroMesVacaciones (pMes VARCHAR(20))
-RETURNS INT
-DETERMINISTIC
-BEGIN
-	RETURN CASE pMes
-		WHEN 'julio'      THEN 7
-		WHEN 'agosto'     THEN 8
-		WHEN 'septiembre' THEN 9
-		ELSE NULL
-	END;
-END //
-
 CREATE OR REPLACE FUNCTION fMesVacaciones (pTrabajadorId INT, pAnio INT)
 RETURNS VARCHAR(20)
 READS SQL DATA
 BEGIN
 	DECLARE vMes VARCHAR(20);
-	DECLARE vAnioUltimo INT;
-	DECLARE vPasos INT;
 
 	SELECT v.mes INTO vMes
 	FROM Solicitudes sol
@@ -351,30 +337,32 @@ BEGIN
 	  AND sol.estadoSolicitud = 'aceptado'
 	  AND YEAR(s.fechaInicio) = pAnio
 	LIMIT 1;
+
 	IF vMes IS NOT NULL THEN
 		RETURN vMes;
 	END IF;
 
-	SELECT v.mes, YEAR(s.fechaInicio) INTO vMes, vAnioUltimo
+	SELECT v.mes INTO vMes
 	FROM Solicitudes sol
 	JOIN Vacaciones v ON v.situacionId = sol.situacionId
 	JOIN Situaciones s ON s.situacionId = sol.situacionId
 	WHERE sol.trabajadorId = pTrabajadorId
 	  AND sol.estadoSolicitud = 'aceptado'
-	  AND YEAR(s.fechaInicio) < pAnio
-	ORDER BY s.fechaInicio DESC
+	  AND YEAR(s.fechaInicio) = pAnio - 1
 	LIMIT 1;
+
 	IF vMes IS NULL THEN
 		RETURN 'julio';
+	ELSEIF vMes = 'julio' THEN
+		RETURN 'agosto';
+	ELSEIF vMes = 'agosto' THEN
+		RETURN 'septiembre';
+	ELSE
+		RETURN 'julio';
 	END IF;
-
-	SET vPasos = (pAnio - vAnioUltimo) MOD 3;
-	WHILE vPasos > 0 DO
-		SET vMes = fMesSiguienteVacaciones(vMes);
-		SET vPasos = vPasos - 1;
-	END WHILE;
-	RETURN vMes;
 END //
+
+
 
 CREATE OR REPLACE FUNCTION fSustitutosNecesarios (pMes VARCHAR(20), pAnio INT)
 RETURNS INT
@@ -420,83 +408,32 @@ BEGIN
 	);
 END //
 
-CREATE OR REPLACE FUNCTION fPermisosPendientes (pTrabajadorId INT)
-RETURNS INT
-READS SQL DATA
-BEGIN
-	RETURN COALESCE((SELECT nPermisosPendientes FROM Trabajadores WHERE trabajadorId = pTrabajadorId), 0);
-END //
+
 
 CREATE OR REPLACE FUNCTION fEsFestivo (pFecha DATE)
-RETURNS TINYINT
+RETURNS BOOLEAN
 READS SQL DATA
 BEGIN
-	RETURN EXISTS (SELECT 1 FROM Festivos WHERE dia = pFecha);
+	DECLARE vCuantos INT;
+
+	SELECT COUNT(*) INTO vCuantos
+	FROM Festivos
+	WHERE dia = pFecha;
+
+	IF vCuantos > 0 THEN
+		RETURN TRUE;
+	ELSE
+		RETURN FALSE;
+	END IF;
 END //
 
-CREATE OR REPLACE FUNCTION fContratoVigente (pTrabajadorId INT, pFecha DATE)
-RETURNS TINYINT
-READS SQL DATA
-BEGIN
-	RETURN EXISTS (
-		SELECT 1 FROM Contratos
-		WHERE trabajadorId = pTrabajadorId
-		  AND fechaInicio <= pFecha
-		  AND (fechaFin IS NULL OR fechaFin >= pFecha)
-	);
-END //
-
-DELIMITER ;
-
-CREATE OR REPLACE VIEW vSituacionesTrabajador AS
-SELECT u.trabajadorId,
-       u.situacionId,
-       u.tipo,
-       s.fechaInicio,
-       fFechaFinSituacion(u.situacionId) AS fechaFin
-FROM (
-	SELECT sol.trabajadorId, sol.situacionId, 'vacaciones' AS tipo
-	FROM Solicitudes sol JOIN Vacaciones v ON v.situacionId = sol.situacionId
-	WHERE sol.estadoSolicitud = 'aceptado'
-	UNION ALL
-	SELECT sol.trabajadorId, sol.situacionId, 'permiso'
-	FROM Solicitudes sol JOIN Permisos p ON p.situacionId = sol.situacionId
-	WHERE sol.estadoSolicitud = 'aceptado'
-	UNION ALL
-	SELECT sol.trabajadorId, sol.situacionId, 'baja'
-	FROM Solicitudes sol JOIN Bajas b ON b.situacionId = sol.situacionId
-	WHERE sol.estadoSolicitud = 'aceptado'
-	UNION ALL
-	SELECT trabajadorId, situacionId, 'licencia' FROM TrabajadoresLicencias
-	UNION ALL
-	SELECT trabajadorId, situacionId, 'falta' FROM TrabajadoresFaltas
-	UNION ALL
-	SELECT trabajadorId, situacionId, 'descanso' FROM TrabajadoresDescansos
-	UNION ALL
-	SELECT trabajadorId, situacionId, 'trabajo' FROM Tarjetas
-) u
-JOIN Situaciones s ON s.situacionId = u.situacionId;
-
-DELIMITER //
-
-CREATE OR REPLACE FUNCTION fTrabajadorDisponible (pTrabajadorId INT, pFecha DATE)
-RETURNS TINYINT
-READS SQL DATA
-BEGIN
-	RETURN fContratoVigente(pTrabajadorId, pFecha)
-		AND NOT EXISTS (
-			SELECT 1 FROM vSituacionesTrabajador v
-			WHERE v.trabajadorId = pTrabajadorId
-			  AND v.tipo <> 'trabajo'
-			  AND pFecha BETWEEN v.fechaInicio AND v.fechaFin
-		);
-END //
 
 CREATE OR REPLACE FUNCTION fSituacionTrabajadorDia (pTrabajadorId INT, pFecha DATE)
 RETURNS VARCHAR(20)
 READS SQL DATA
 BEGIN
 	DECLARE vTipo VARCHAR(20);
+	
 	SELECT tipo INTO vTipo
 	FROM vSituacionesTrabajador
 	WHERE trabajadorId = pTrabajadorId
