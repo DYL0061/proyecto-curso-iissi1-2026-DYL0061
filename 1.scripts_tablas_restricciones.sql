@@ -45,17 +45,19 @@ CREATE TABLE Contratos (
     trabajadorId INT NOT NULL,
     CHECK (fechaFin >= fechaInicio),
     FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-        ON UPDATE CASCADE ON DELETE CASCADE
+        ON UPDATE CASCADE 
+		ON DELETE CASCADE
 );
 
 CREATE TABLE Uniformes (
     uniformeId INT PRIMARY KEY AUTO_INCREMENT,
     talla VARCHAR(20) NOT NULL,
     tipoUniforme VARCHAR(20) NOT NULL,
-    trabajadorId INT NULL,
+    trabajadorId INT,
     CHECK (tipoUniforme IN ('casaca', 'pantalon', 'polo', 'chaleco', 'camisa')),
     FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-        ON UPDATE CASCADE ON DELETE SET NULL
+        ON UPDATE CASCADE 
+		ON DELETE SET NULL
 );
 
 CREATE TABLE Areas (
@@ -92,7 +94,9 @@ CREATE TABLE Situaciones (
 CREATE TABLE Solicitables (
 	situacionId INT PRIMARY KEY,
 	FOREIGN KEY (situacionId) REFERENCES Situaciones(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
+		
 );
 
 CREATE TABLE Vacaciones (
@@ -100,6 +104,7 @@ CREATE TABLE Vacaciones (
 	mes VARCHAR(20) NOT NULL,
 	CHECK (mes IN ('julio', 'agosto', 'septiembre')),
 	FOREIGN KEY (situacionId) REFERENCES Solicitables(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
 );
 
@@ -109,46 +114,54 @@ CREATE TABLE Permisos (
 	FOREIGN KEY (situacionId) REFERENCES Solicitables(situacionId)
 		ON DELETE CASCADE,
 	FOREIGN KEY (festivoId) REFERENCES Festivos(festivoId)
-		ON UPDATE CASCADE ON DELETE RESTRICT
+		ON UPDATE CASCADE 
+		ON DELETE RESTRICT
 );
 
 CREATE TABLE Bajas (
 	situacionId INT PRIMARY KEY,
-	duracion INT NULL DEFAULT 1,
+	duracion INT DEFAULT 1,
 	CHECK (duracion IS NULL OR duracion > 0),
 	FOREIGN KEY (situacionId) REFERENCES Solicitables(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
 );
 
 CREATE TABLE Descansos (
 	situacionId INT PRIMARY KEY,
 	FOREIGN KEY (situacionId) REFERENCES Situaciones(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
 );
 
 CREATE TABLE Faltas (
 	situacionId INT PRIMARY KEY,
 	FOREIGN KEY (situacionId) REFERENCES Situaciones(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
 );
 
 CREATE TABLE Licencias (
 	situacionId INT PRIMARY KEY,
-	motivo VARCHAR(255) NOT NULL,
+	motivo TEXT NOT NULL,
 	gradoId INT NOT NULL,
 	FOREIGN KEY (situacionId) REFERENCES Situaciones(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE,
 	FOREIGN KEY (gradoId) REFERENCES Grados(gradoId)
-		ON UPDATE CASCADE ON DELETE RESTRICT
+		ON UPDATE CASCADE 
+		ON DELETE RESTRICT
 );
 
 CREATE TABLE Trabajos (
 	situacionId INT PRIMARY KEY,
-	festivoId INT NULL,
+	festivoId INT,
 	FOREIGN KEY (situacionId) REFERENCES Situaciones(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE,
 	FOREIGN KEY (festivoId) REFERENCES Festivos(festivoId)
-		ON UPDATE CASCADE ON DELETE SET NULL
+		ON UPDATE CASCADE 
+		ON DELETE SET RESTRICT
 );
 
 -- 3. CLASES ASOCIATIVAS
@@ -157,16 +170,18 @@ CREATE TABLE Solicitudes (
 	solicitudId INT PRIMARY KEY AUTO_INCREMENT,
 	diaSolicitado DATE NOT NULL,
 	estadoSolicitud VARCHAR(20) NOT NULL DEFAULT 'pendiente',
-	diaDisfrutado DATE NULL,
-	motivoSolicitud VARCHAR(255) NOT NULL,
+	diaDisfrutado DATE,
+	motivoSolicitud TEXT NOT NULL,
 	situacionId INT NOT NULL,
 	trabajadorId INT NOT NULL,
 	CHECK (estadoSolicitud IN ('pendiente', 'aceptado', 'rechazado')),
 	CHECK (diaDisfrutado IS NULL OR diaDisfrutado >= diaSolicitado),
-	FOREIGN KEY (situacionId) REFERENCES Solicitables(situacionId)
+	FOREIGN KEY (situacionId) REFERENCES Solicitables(situacionId)	
+		ON UPDATE CASCADE
 		ON DELETE CASCADE,
 	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-		ON UPDATE CASCADE ON DELETE CASCADE
+		ON UPDATE CASCADE 
+		ON DELETE CASCADE
 );
 
 CREATE TABLE Tarjetas (
@@ -183,11 +198,14 @@ CREATE TABLE Tarjetas (
 		(fechaSalida = fechaEntrada AND horaSalida > horaEntrada)
 	),
 	FOREIGN KEY (situacionId) REFERENCES Trabajos(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE,
 	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-		ON UPDATE CASCADE ON DELETE CASCADE,
+		ON UPDATE CASCADE 
+		ON DELETE RESTRICT,
 	FOREIGN KEY (areaId) REFERENCES Areas(areaId)
-		ON UPDATE CASCADE ON DELETE RESTRICT
+		ON UPDATE CASCADE 
+		ON DELETE RESTRICT
 );
 
 -- 4. ASOCIACIONES [N..M]
@@ -198,8 +216,10 @@ CREATE TABLE TrabajadoresFaltas (
 	situacionId INT NOT NULL,
 	UNIQUE (trabajadorId, situacionId),
 	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-		ON UPDATE CASCADE ON DELETE CASCADE,
+		ON UPDATE CASCADE 
+		ON DELETE CASCADE,
 	FOREIGN KEY (situacionId) REFERENCES Faltas(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
 );
 
@@ -209,8 +229,10 @@ CREATE TABLE TrabajadoresDescansos (
 	situacionId INT NOT NULL,
 	UNIQUE (trabajadorId, situacionId),
 	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-		ON UPDATE CASCADE ON DELETE CASCADE,
+		ON UPDATE CASCADE 
+		ON DELETE CASCADE,
 	FOREIGN KEY (situacionId) REFERENCES Descansos(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
 );
 
@@ -220,8 +242,10 @@ CREATE TABLE TrabajadoresLicencias (
 	situacionId INT NOT NULL,
 	UNIQUE (trabajadorId, situacionId),
 	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
-		ON UPDATE CASCADE ON DELETE CASCADE,
+		ON UPDATE CASCADE 
+		ON DELETE CASCADE,
 	FOREIGN KEY (situacionId) REFERENCES Licencias(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE
 );
 
@@ -231,7 +255,9 @@ CREATE TABLE TrabajosAreas (
 	areaId INT NOT NULL,
 	UNIQUE (situacionId, areaId),
 	FOREIGN KEY (situacionId) REFERENCES Trabajos(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE,
 	FOREIGN KEY (areaId) REFERENCES Areas(areaId)
-		ON UPDATE CASCADE ON DELETE RESTRICT
+		ON UPDATE CASCADE 
+		ON DELETE RESTRICT
 );
