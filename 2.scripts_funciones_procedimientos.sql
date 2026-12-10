@@ -1,239 +1,815 @@
--- Procedimientos para insertación en tablas.
+DROP PROCEDURE IF EXISTS pInsertarTrabajadorSolicitable;
+DROP PROCEDURE IF EXISTS pInsertarTrabajadorTrabajo;
+
+
+-- Procedimientos de Inserción
 
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE pInsertarTrabajador (
-    pNombre VARCHAR(100),
-    pApellidos VARCHAR(150),
-    pDni VARCHAR(9),
-    pTipoTrabajador VARCHAR(20),
-    pNPermisosDisfrutados INT,
-    pNPermisosPendientes INT
+	IN pNombre VARCHAR(100),
+	IN pApellidos VARCHAR(150),
+	IN pDni VARCHAR(9),
+	IN pTipoTrabajador VARCHAR(20),
+	IN pNPermisosDisfrutados INT,
+	IN pNPermisosPendientes INT
 )
 BEGIN
-    INSERT INTO Trabajadores (nombre, apellidos, dni, tipoTrabajador, nPermisosDisfrutados, nPermisosPendientes)
-    VALUES (
-        pNombre,
-        pApellidos,
-        pDni,
-        pTipoTrabajador,
-        COALESCE(pNPermisosDisfrutados, DEFAULT(nPermisosDisfrutados)),
-        COALESCE(pNPermisosPendientes, DEFAULT(nPermisosPendientes))
-    );
+	INSERT INTO Trabajadores (nombre, apellidos, dni, tipoTrabajador, nPermisosDisfrutados, nPermisosPendientes)
+	VALUES (
+		pNombre,
+		pApellidos,
+		pDni,
+		pTipoTrabajador,
+		COALESCE(pNPermisosDisfrutados, DEFAULT(nPermisosDisfrutados)),
+		COALESCE(pNPermisosPendientes, DEFAULT(nPermisosPendientes))
+	);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarContrato (
-    pFechaInicio DATE,
-    pFechaFin DATE,
-    pTrabajadorId INT
+	IN pFechaInicio DATE,
+	IN pFechaFin DATE,
+	IN pTrabajadorId INT
 )
 BEGIN
-    INSERT INTO Contratos (fechaInicio, fechaFin, trabajadorId)
-    VALUES (pFechaInicio, pFechaFin, pTrabajadorId);
+	INSERT INTO Contratos (fechaInicio, fechaFin, trabajadorId)
+	VALUES (pFechaInicio, pFechaFin, pTrabajadorId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarUniforme (
-    pTalla VARCHAR(20),
-    pTipoUniforme VARCHAR(20),
-    pTrabajadorId INT
+	IN pTalla VARCHAR(20),
+	IN pTipoUniforme VARCHAR(20),
+	IN pTrabajadorId INT
 )
 BEGIN
-    INSERT INTO Uniformes (talla, tipoUniforme, trabajadorId)
-    VALUES (pTalla, pTipoUniforme, pTrabajadorId);
+	INSERT INTO Uniformes (talla, tipoUniforme, trabajadorId)
+	VALUES (pTalla, pTipoUniforme, pTrabajadorId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarArea (
-    IN pNombre VARCHAR(100),
-    IN pNTrabajadoresNecesarios INT
+	IN pNombre VARCHAR(100),
+	IN pNTrabajadoresNecesarios INT
 )
 BEGIN
-    INSERT INTO Areas (nombre, nTrabajadoresNecesarios)
-    VALUES (pNombre, pNTrabajadoresNecesarios);
+	INSERT INTO Areas (nombre, nTrabajadoresNecesarios)
+	VALUES (pNombre, pNTrabajadoresNecesarios);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarFestivo (
-    IN pNombre VARCHAR(150),
-    IN pDia DATE
+	IN pNombre VARCHAR(150),
+	IN pDia DATE
 )
 BEGIN
-    INSERT INTO Festivos (nombre, dia)
-    VALUES (pNombre, pDia);
+	INSERT INTO Festivos (nombre, dia)
+	VALUES (pNombre, pDia);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarGrado (
-    IN pNumero INT,
-    IN pDuracion INT
+	IN pNumero INT,
+	IN pDuracion INT
 )
 BEGIN
-    INSERT INTO Grados (numero, duracion)
-    VALUES (pNumero, pDuracion);
+	INSERT INTO Grados (numero, duracion)
+	VALUES (pNumero, pDuracion);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarSituacion (
-    IN pFechaInicio DATE
+	IN pFechaInicio DATE,
+	OUT pSituacionId INT
 )
 BEGIN
-    INSERT INTO Situaciones (fechaInicio)
-    VALUES (pFechaInicio);
+	INSERT INTO Situaciones (fechaInicio)
+	VALUES (pFechaInicio);
+	SET pSituacionId = LAST_INSERT_ID();
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarSolicitable (
-    IN pSituacionId INT
+	IN pSituacionId INT
 )
 BEGIN
-    INSERT INTO Solicitables (situacionId)
-    VALUES (pSituacionId);
+	INSERT INTO Solicitables (situacionId)
+	VALUES (pSituacionId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarVacaciones (
-    IN pSituacionId INT,
-    IN pMes VARCHAR(20)
+	IN pSituacionId INT,
+	IN pMes VARCHAR(20)
 )
 BEGIN
-    INSERT INTO Vacaciones (situacionId, mes)
-    VALUES (pSituacionId, pMes);
+	INSERT INTO Vacaciones (situacionId, mes)
+	VALUES (pSituacionId, pMes);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarPermiso (
-    IN pSituacionId INT,
-    IN pFestivoId INT
+	IN pSituacionId INT,
+	IN pFestivoId INT
 )
 BEGIN
-    INSERT INTO Permisos (situacionId, festivoId)
-    VALUES (pSituacionId, pFestivoId);
+	INSERT INTO Permisos (situacionId, festivoId)
+	VALUES (pSituacionId, pFestivoId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarBaja (
-    IN pSituacionId INT,
-    IN pDuracion INT
+	IN pSituacionId INT,
+	IN pDuracion INT
 )
 BEGIN
-    INSERT INTO Bajas (situacionId, duracion)
-    VALUES (pSituacionId, COALESCE(pDuracion, DEFAULT(duracion)));
+	INSERT INTO Bajas (situacionId, duracion)
+	VALUES (pSituacionId, COALESCE(pDuracion, DEFAULT(duracion)));
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarDescanso (
-    IN pSituacionId INT
+	IN pSituacionId INT
 )
 BEGIN
-    INSERT INTO Descansos (situacionId)
-    VALUES (pSituacionId);
+	INSERT INTO Descansos (situacionId)
+	VALUES (pSituacionId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarFalta (
-    IN pSituacionId INT
+	IN pSituacionId INT
 )
 BEGIN
-    INSERT INTO Faltas (situacionId)
-    VALUES (pSituacionId);
+	INSERT INTO Faltas (situacionId)
+	VALUES (pSituacionId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarLicencia (
-    IN pSituacionId INT,
-    IN pMotivo VARCHAR(255),
-    IN pGradoId INT
+	IN pSituacionId INT,
+	IN pMotivo TEXT,
+	IN pGradoId INT
 )
 BEGIN
-    INSERT INTO Licencias (situacionId, motivo, gradoId)
-    VALUES (pSituacionId, pMotivo, pGradoId);
+	INSERT INTO Licencias (situacionId, motivo, gradoId)
+	VALUES (pSituacionId, pMotivo, pGradoId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarTrabajo (
-    IN pSituacionId INT,
-    IN pFestivoId INT
+	IN pSituacionId INT,
+	IN pFestivoId INT
 )
 BEGIN
-    INSERT INTO Trabajos (situacionId, festivoId)
-    VALUES (pSituacionId, pFestivoId);
+	INSERT INTO Trabajos (situacionId, festivoId)
+	VALUES (pSituacionId, pFestivoId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarSolicitud (
-    IN pDiaSolicitado DATE,
-    IN pEstadoSolicitud VARCHAR(20),
-    IN pDiaDisfrutado DATE,
-    IN pMotivoSolicitud VARCHAR(255),
-    IN pSituacionId INT,
-    IN pTrabajadorId INT
+	IN pDiaSolicitado DATE,
+	IN pEstadoSolicitud VARCHAR(20),
+	IN pDiaDisfrutado DATE,
+	IN pMotivoSolicitud TEXT,
+	IN pSituacionId INT,
+	IN pTrabajadorId INT
 )
 BEGIN
-    INSERT INTO Solicitudes (diaSolicitado, estadoSolicitud, diaDisfrutado, motivoSolicitud, situacionId, trabajadorId)
-    VALUES (
-        pDiaSolicitado,
-        COALESCE(pEstadoSolicitud, DEFAULT(estadoSolicitud)),
-        pDiaDisfrutado,
-        pMotivoSolicitud,
-        pSituacionId,
-        pTrabajadorId
-    );
+	INSERT INTO Solicitudes (diaSolicitado, estadoSolicitud, diaDisfrutado, motivoSolicitud, situacionId, trabajadorId)
+	VALUES (
+		pDiaSolicitado,
+		COALESCE(pEstadoSolicitud, DEFAULT(estadoSolicitud)),
+		pDiaDisfrutado,
+		pMotivoSolicitud,
+		pSituacionId,
+		pTrabajadorId
+	);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarTarjeta (
-    IN pFechaEntrada DATE,
-    IN pFechaSalida DATE,
-    IN pHoraEntrada TIME,
-    IN pHoraSalida TIME,
-    IN pSituacionId INT,
-    IN pTrabajadorId INT,
-    IN pAreaId INT
+	IN pFechaEntrada DATE,
+	IN pFechaSalida DATE,
+	IN pHoraEntrada TIME,
+	IN pHoraSalida TIME,
+	IN pSituacionId INT,
+	IN pTrabajadorId INT,
+	IN pAreaId INT
 )
 BEGIN
-    INSERT INTO Tarjetas (fechaEntrada, fechaSalida, horaEntrada, horaSalida, situacionId, trabajadorId, areaId)
-    VALUES (pFechaEntrada, pFechaSalida, pHoraEntrada, pHoraSalida, pSituacionId, pTrabajadorId, pAreaId);
-END //
-
-CREATE OR REPLACE PROCEDURE pInsertarTrabajadorSolicitable (
-    IN pTrabajadorId INT,
-    IN pSituacionId INT
-)
-BEGIN
-    INSERT INTO TrabajadoresSolicitables (trabajadorId, situacionId)
-    VALUES (pTrabajadorId, pSituacionId);
+	INSERT INTO Tarjetas (fechaEntrada, fechaSalida, horaEntrada, horaSalida, situacionId, trabajadorId, areaId)
+	VALUES (pFechaEntrada, pFechaSalida, pHoraEntrada, pHoraSalida, pSituacionId, pTrabajadorId, pAreaId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarTrabajadorFalta (
-    IN pTrabajadorId INT,
-    IN pSituacionId INT
+	IN pTrabajadorId INT,
+	IN pSituacionId INT
 )
 BEGIN
-    INSERT INTO TrabajadoresFaltas (trabajadorId, situacionId)
-    VALUES (pTrabajadorId, pSituacionId);
+	INSERT INTO TrabajadoresFaltas (trabajadorId, situacionId)
+	VALUES (pTrabajadorId, pSituacionId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarTrabajadorDescanso (
-    IN pTrabajadorId INT,
-    IN pSituacionId INT
+	IN pTrabajadorId INT,
+	IN pSituacionId INT
 )
 BEGIN
-    INSERT INTO TrabajadoresDescansos (trabajadorId, situacionId)
-    VALUES (pTrabajadorId, pSituacionId);
+	INSERT INTO TrabajadoresDescansos (trabajadorId, situacionId)
+	VALUES (pTrabajadorId, pSituacionId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarTrabajadorLicencia (
-    IN pTrabajadorId INT,
-    IN pSituacionId INT
+	IN pTrabajadorId INT,
+	IN pSituacionId INT
 )
 BEGIN
-    INSERT INTO TrabajadoresLicencias (trabajadorId, situacionId)
-    VALUES (pTrabajadorId, pSituacionId);
-END //
-
-CREATE OR REPLACE PROCEDURE pInsertarTrabajadorTrabajo (
-    IN pTrabajadorId INT,
-    IN pSituacionId INT
-)
-BEGIN
-    INSERT INTO TrabajadoresTrabajos (trabajadorId, situacionId)
-    VALUES (pTrabajadorId, pSituacionId);
+	INSERT INTO TrabajadoresLicencias (trabajadorId, situacionId)
+	VALUES (pTrabajadorId, pSituacionId);
 END //
 
 CREATE OR REPLACE PROCEDURE pInsertarTrabajoArea (
-    IN pSituacionId INT,
-    IN pAreaId INT
+	IN pSituacionId INT,
+	IN pAreaId INT
 )
 BEGIN
-    INSERT INTO TrabajosAreas (situacionId, areaId)
-    VALUES (pSituacionId, pAreaId);
+	INSERT INTO TrabajosAreas (situacionId, areaId)
+	VALUES (pSituacionId, pAreaId);
+END //
+
+
+
+
+-- Funciones
+
+CREATE OR REPLACE FUNCTION fTipoSituacion (pSituacionId INT)
+RETURNS VARCHAR(20)
+READS SQL DATA
+BEGIN
+	RETURN CASE
+		WHEN EXISTS (SELECT 1 FROM Vacaciones WHERE situacionId = pSituacionId) THEN 'vacaciones'
+		WHEN EXISTS (SELECT 1 FROM Permisos   WHERE situacionId = pSituacionId) THEN 'permiso'
+		WHEN EXISTS (SELECT 1 FROM Bajas      WHERE situacionId = pSituacionId) THEN 'baja'
+		WHEN EXISTS (SELECT 1 FROM Licencias  WHERE situacionId = pSituacionId) THEN 'licencia'
+		WHEN EXISTS (SELECT 1 FROM Faltas     WHERE situacionId = pSituacionId) THEN 'falta'
+		WHEN EXISTS (SELECT 1 FROM Descansos  WHERE situacionId = pSituacionId) THEN 'descanso'
+		WHEN EXISTS (SELECT 1 FROM Trabajos   WHERE situacionId = pSituacionId) THEN 'trabajo'
+		ELSE NULL
+	END;
+END //
+
+CREATE OR REPLACE FUNCTION fFechaFinSituacion (pSituacionId INT)
+RETURNS DATE
+READS SQL DATA
+BEGIN
+	DECLARE vInicio DATE;
+	DECLARE vDuracion INT;
+    
+	SELECT fechaInicio INTO vInicio FROM Situaciones WHERE situacionId = pSituacionId;
+	IF vInicio IS NULL THEN
+		RETURN NULL;
+	END IF;
+
+	IF EXISTS (SELECT 1 FROM Vacaciones WHERE situacionId = pSituacionId) THEN
+		RETURN LAST_DAY(vInicio);
+	END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM Bajas WHERE situacionId = pSituacionId)
+	   AND NOT EXISTS (SELECT 1 FROM Licencias WHERE situacionId = pSituacionId) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La situación no implica duración';
+	END IF;
+
+	SELECT duracion INTO vDuracion FROM Bajas WHERE situacionId = pSituacionId;
+	
+    IF vDuracion IS NULL THEN
+		SELECT g.duracion INTO vDuracion
+		FROM Licencias l JOIN Grados g ON g.gradoId = l.gradoId
+		WHERE l.situacionId = pSituacionId;
+	END IF;
+
+    IF vDuracion IS NULL THEN
+        RETURN DATE_ADD(vInicio, INTERVAL 1 DAY)
+    END IF;
+
+	IF vDuracion IS NOT NULL THEN
+		RETURN DATE_ADD(vInicio, INTERVAL vDuracion - 1 DAY);
+	END IF;
+	RETURN vInicio;
+END //
+
+CREATE OR REPLACE FUNCTION fDuracionSituacion (pSituacionId INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+	DECLARE vInicio DATE;
+	SELECT fechaInicio INTO vInicio FROM Situaciones WHERE situacionId = pSituacionId;
+	IF vInicio IS NULL THEN
+		RETURN NULL;
+	END IF;
+	RETURN DATEDIFF(fFechaFinSituacion(pSituacionId), vInicio) + 1;
+END //
+
+CREATE OR REPLACE FUNCTION fCodigoEstadillo (pTipo VARCHAR(20))
+RETURNS CHAR(1)
+DETERMINISTIC
+BEGIN
+	RETURN CASE pTipo
+		WHEN 'vacaciones' THEN 'V'
+		WHEN 'permiso'    THEN 'P'
+		WHEN 'licencia'   THEN 'L'
+		WHEN 'trabajo'    THEN 'T'
+		WHEN 'descanso'   THEN 'D'
+		WHEN 'falta'      THEN 'F'
+		WHEN 'baja'       THEN 'B'
+		ELSE NULL
+	END;
+END //
+
+CREATE OR REPLACE FUNCTION fMesSiguienteVacaciones (pMes VARCHAR(20))
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+	RETURN CASE pMes
+		WHEN 'julio'      THEN 'agosto'
+		WHEN 'agosto'     THEN 'septiembre'
+		WHEN 'septiembre' THEN 'julio'
+		ELSE 'julio'
+	END;
+END //
+
+CREATE OR REPLACE FUNCTION fNumeroMesVacaciones (pMes VARCHAR(20))
+RETURNS INT
+DETERMINISTIC
+BEGIN
+	RETURN CASE pMes
+		WHEN 'julio'      THEN 7
+		WHEN 'agosto'     THEN 8
+		WHEN 'septiembre' THEN 9
+		ELSE NULL
+	END;
+END //
+
+CREATE OR REPLACE FUNCTION fMesVacaciones (pTrabajadorId INT, pAnio INT)
+RETURNS VARCHAR(20)
+READS SQL DATA
+BEGIN
+	DECLARE vMes VARCHAR(20);
+	DECLARE vAnioUltimo INT;
+	DECLARE vPasos INT;
+
+	SELECT v.mes INTO vMes
+	FROM Solicitudes sol
+	JOIN Vacaciones v ON v.situacionId = sol.situacionId
+	JOIN Situaciones s ON s.situacionId = sol.situacionId
+	WHERE sol.trabajadorId = pTrabajadorId
+	  AND sol.estadoSolicitud = 'aceptado'
+	  AND YEAR(s.fechaInicio) = pAnio
+	LIMIT 1;
+	IF vMes IS NOT NULL THEN
+		RETURN vMes;
+	END IF;
+
+	SELECT v.mes, YEAR(s.fechaInicio) INTO vMes, vAnioUltimo
+	FROM Solicitudes sol
+	JOIN Vacaciones v ON v.situacionId = sol.situacionId
+	JOIN Situaciones s ON s.situacionId = sol.situacionId
+	WHERE sol.trabajadorId = pTrabajadorId
+	  AND sol.estadoSolicitud = 'aceptado'
+	  AND YEAR(s.fechaInicio) < pAnio
+	ORDER BY s.fechaInicio DESC
+	LIMIT 1;
+	IF vMes IS NULL THEN
+		RETURN 'julio';
+	END IF;
+
+	SET vPasos = (pAnio - vAnioUltimo) MOD 3;
+	WHILE vPasos > 0 DO
+		SET vMes = fMesSiguienteVacaciones(vMes);
+		SET vPasos = vPasos - 1;
+	END WHILE;
+	RETURN vMes;
+END //
+
+CREATE OR REPLACE FUNCTION fSustitutosNecesarios (pMes VARCHAR(20), pAnio INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+	RETURN (
+		SELECT COUNT(DISTINCT sol.trabajadorId)
+		FROM Solicitudes sol
+		JOIN Vacaciones v ON v.situacionId = sol.situacionId
+		JOIN Situaciones s ON s.situacionId = sol.situacionId
+		WHERE v.mes = pMes
+		  AND YEAR(s.fechaInicio) = pAnio
+		  AND sol.estadoSolicitud = 'aceptado'
+	);
+END //
+
+CREATE OR REPLACE FUNCTION fHorasTrabajadas (pTrabajadorId INT, pDesde DATE, pHasta DATE)
+RETURNS DECIMAL(8,2)
+READS SQL DATA
+BEGIN
+	RETURN (
+		SELECT ROUND(COALESCE(SUM(
+			TIMESTAMPDIFF(MINUTE, TIMESTAMP(fechaEntrada, horaEntrada), TIMESTAMP(fechaSalida, horaSalida))
+		), 0) / 60, 2)
+		FROM Tarjetas
+		WHERE trabajadorId = pTrabajadorId
+		  AND fechaEntrada BETWEEN pDesde AND pHasta
+	);
+END //
+
+CREATE OR REPLACE FUNCTION fFestivosTrabajados (pTrabajadorId INT, pAnio INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+	RETURN (
+		SELECT COUNT(*)
+		FROM Tarjetas t
+		JOIN Trabajos tr ON tr.situacionId = t.situacionId
+		JOIN Situaciones s ON s.situacionId = t.situacionId
+		WHERE t.trabajadorId = pTrabajadorId
+		  AND tr.festivoId IS NOT NULL
+		  AND YEAR(s.fechaInicio) = pAnio
+	);
+END //
+
+CREATE OR REPLACE FUNCTION fPermisosPendientes (pTrabajadorId INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+	RETURN COALESCE((SELECT nPermisosPendientes FROM Trabajadores WHERE trabajadorId = pTrabajadorId), 0);
+END //
+
+CREATE OR REPLACE FUNCTION fEsFestivo (pFecha DATE)
+RETURNS TINYINT
+READS SQL DATA
+BEGIN
+	RETURN EXISTS (SELECT 1 FROM Festivos WHERE dia = pFecha);
+END //
+
+CREATE OR REPLACE FUNCTION fContratoVigente (pTrabajadorId INT, pFecha DATE)
+RETURNS TINYINT
+READS SQL DATA
+BEGIN
+	RETURN EXISTS (
+		SELECT 1 FROM Contratos
+		WHERE trabajadorId = pTrabajadorId
+		  AND fechaInicio <= pFecha
+		  AND (fechaFin IS NULL OR fechaFin >= pFecha)
+	);
 END //
 
 DELIMITER ;
 
+CREATE OR REPLACE VIEW vSituacionesTrabajador AS
+SELECT u.trabajadorId,
+       u.situacionId,
+       u.tipo,
+       s.fechaInicio,
+       fFechaFinSituacion(u.situacionId) AS fechaFin
+FROM (
+	SELECT sol.trabajadorId, sol.situacionId, 'vacaciones' AS tipo
+	FROM Solicitudes sol JOIN Vacaciones v ON v.situacionId = sol.situacionId
+	WHERE sol.estadoSolicitud = 'aceptado'
+	UNION ALL
+	SELECT sol.trabajadorId, sol.situacionId, 'permiso'
+	FROM Solicitudes sol JOIN Permisos p ON p.situacionId = sol.situacionId
+	WHERE sol.estadoSolicitud = 'aceptado'
+	UNION ALL
+	SELECT sol.trabajadorId, sol.situacionId, 'baja'
+	FROM Solicitudes sol JOIN Bajas b ON b.situacionId = sol.situacionId
+	WHERE sol.estadoSolicitud = 'aceptado'
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'licencia' FROM TrabajadoresLicencias
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'falta' FROM TrabajadoresFaltas
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'descanso' FROM TrabajadoresDescansos
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'trabajo' FROM Tarjetas
+) u
+JOIN Situaciones s ON s.situacionId = u.situacionId;
+
+DELIMITER //
+
+CREATE OR REPLACE FUNCTION fTrabajadorDisponible (pTrabajadorId INT, pFecha DATE)
+RETURNS TINYINT
+READS SQL DATA
+BEGIN
+	RETURN fContratoVigente(pTrabajadorId, pFecha)
+		AND NOT EXISTS (
+			SELECT 1 FROM vSituacionesTrabajador v
+			WHERE v.trabajadorId = pTrabajadorId
+			  AND v.tipo <> 'trabajo'
+			  AND pFecha BETWEEN v.fechaInicio AND v.fechaFin
+		);
+END //
+
+CREATE OR REPLACE FUNCTION fSituacionTrabajadorDia (pTrabajadorId INT, pFecha DATE)
+RETURNS VARCHAR(20)
+READS SQL DATA
+BEGIN
+	DECLARE vTipo VARCHAR(20);
+	SELECT tipo INTO vTipo
+	FROM vSituacionesTrabajador
+	WHERE trabajadorId = pTrabajadorId
+	  AND pFecha BETWEEN fechaInicio AND fechaFin
+	ORDER BY fechaInicio, situacionId
+	LIMIT 1;
+	RETURN COALESCE(vTipo, 'libre');
+END //
+
+CREATE OR REPLACE PROCEDURE pCrearVacaciones (
+	IN pTrabajadorId INT,
+	IN pFechaInicio DATE,
+	IN pMes VARCHAR(20),
+	IN pDiaSolicitado DATE,
+	IN pEstado VARCHAR(20),
+	IN pMotivo TEXT,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		CALL pInsertarSituacion(pFechaInicio, pSituacionId);
+		CALL pInsertarSolicitable(pSituacionId);
+		CALL pInsertarVacaciones(pSituacionId, pMes);
+		CALL pInsertarSolicitud(pDiaSolicitado, pEstado, NULL, pMotivo, pSituacionId, pTrabajadorId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pCrearPermiso (
+	IN pTrabajadorId INT,
+	IN pFechaInicio DATE,
+	IN pFestivoId INT,
+	IN pDiaSolicitado DATE,
+	IN pEstado VARCHAR(20),
+	IN pDiaDisfrutado DATE,
+	IN pMotivo TEXT,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		CALL pInsertarSituacion(pFechaInicio, pSituacionId);
+		CALL pInsertarSolicitable(pSituacionId);
+		CALL pInsertarPermiso(pSituacionId, pFestivoId);
+		CALL pInsertarSolicitud(pDiaSolicitado, pEstado, pDiaDisfrutado, pMotivo, pSituacionId, pTrabajadorId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pCrearBaja (
+	IN pTrabajadorId INT,
+	IN pFechaInicio DATE,
+	IN pDuracion INT,
+	IN pDiaSolicitado DATE,
+	IN pEstado VARCHAR(20),
+	IN pMotivo TEXT,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		CALL pInsertarSituacion(pFechaInicio, pSituacionId);
+		CALL pInsertarSolicitable(pSituacionId);
+		CALL pInsertarBaja(pSituacionId, pDuracion);
+		CALL pInsertarSolicitud(pDiaSolicitado, pEstado, NULL, pMotivo, pSituacionId, pTrabajadorId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pCrearLicencia (
+	IN pTrabajadorId INT,
+	IN pFechaInicio DATE,
+	IN pMotivo TEXT,
+	IN pGradoId INT,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		CALL pInsertarSituacion(pFechaInicio, pSituacionId);
+		CALL pInsertarLicencia(pSituacionId, pMotivo, pGradoId);
+		CALL pInsertarTrabajadorLicencia(pTrabajadorId, pSituacionId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pCrearDescanso (
+	IN pTrabajadorId INT,
+	IN pFecha DATE,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		CALL pInsertarSituacion(pFecha, pSituacionId);
+		CALL pInsertarDescanso(pSituacionId);
+		CALL pInsertarTrabajadorDescanso(pTrabajadorId, pSituacionId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pCrearFalta (
+	IN pTrabajadorId INT,
+	IN pFecha DATE,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		CALL pInsertarSituacion(pFecha, pSituacionId);
+		CALL pInsertarFalta(pSituacionId);
+		CALL pInsertarTrabajadorFalta(pTrabajadorId, pSituacionId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pCrearTrabajo (
+	IN pFecha DATE,
+	IN pFestivoId INT,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		CALL pInsertarSituacion(pFecha, pSituacionId);
+		CALL pInsertarTrabajo(pSituacionId, pFestivoId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pRegistrarFichaje (
+	IN pTrabajadorId INT,
+	IN pSituacionId INT,
+	IN pAreaId INT,
+	IN pFechaEntrada DATE,
+	IN pHoraEntrada TIME,
+	IN pFechaSalida DATE,
+	IN pHoraSalida TIME
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	START TRANSACTION;
+		INSERT IGNORE INTO TrabajosAreas (situacionId, areaId)
+		VALUES (pSituacionId, pAreaId);
+		CALL pInsertarTarjeta(pFechaEntrada, pFechaSalida, pHoraEntrada, pHoraSalida,
+		                      pSituacionId, pTrabajadorId, pAreaId);
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pResolverSolicitud (
+	IN pSolicitudId INT,
+	IN pEstado VARCHAR(20)
+)
+BEGIN
+	DECLARE vActual VARCHAR(20);
+
+	IF pEstado NOT IN ('aceptado', 'rechazado') THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El estado debe ser aceptado o rechazado';
+	END IF;
+
+	SELECT estadoSolicitud INTO vActual FROM Solicitudes WHERE solicitudId = pSolicitudId;
+	IF vActual IS NULL THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La solicitud no existe';
+	END IF;
+	IF vActual <> 'pendiente' THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Solo se puede resolver una solicitud pendiente';
+	END IF;
+
+	UPDATE Solicitudes SET estadoSolicitud = pEstado WHERE solicitudId = pSolicitudId;
+END //
+
+CREATE OR REPLACE PROCEDURE pDisfrutarPermiso (
+	IN pSolicitudId INT,
+	IN pDia DATE
+)
+BEGIN
+	DECLARE vTrabajadorId INT;
+	DECLARE vEstado VARCHAR(20);
+	DECLARE vDisfrutado DATE;
+	DECLARE vEsPermiso TINYINT DEFAULT 0;
+	DECLARE vPendientes INT;
+
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;
+	END;
+
+	SELECT sol.trabajadorId, sol.estadoSolicitud, sol.diaDisfrutado,
+	       EXISTS (SELECT 1 FROM Permisos p WHERE p.situacionId = sol.situacionId)
+	INTO vTrabajadorId, vEstado, vDisfrutado, vEsPermiso
+	FROM Solicitudes sol
+	WHERE sol.solicitudId = pSolicitudId;
+
+	IF vTrabajadorId IS NULL THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La solicitud no existe';
+	END IF;
+	IF vEsPermiso = 0 THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La solicitud no es de un permiso';
+	END IF;
+	IF vEstado <> 'aceptado' THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El permiso no está aceptado (R.N.03)';
+	END IF;
+	IF vDisfrutado IS NOT NULL THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El permiso ya se ha disfrutado';
+	END IF;
+
+	SELECT nPermisosPendientes INTO vPendientes FROM Trabajadores WHERE trabajadorId = vTrabajadorId;
+	IF COALESCE(vPendientes, 0) <= 0 THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador no tiene permisos pendientes (R.N.04)';
+	END IF;
+
+	START TRANSACTION;
+		UPDATE Solicitudes SET diaDisfrutado = pDia WHERE solicitudId = pSolicitudId;
+		UPDATE Trabajadores
+		SET nPermisosDisfrutados = nPermisosDisfrutados + 1,
+		    nPermisosPendientes  = nPermisosPendientes - 1
+		WHERE trabajadorId = vTrabajadorId;
+	COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE pAsignarVacacionesRotativas (
+	IN pTrabajadorId INT,
+	IN pAnio INT,
+	OUT pSituacionId INT
+)
+BEGIN
+	DECLARE vMes VARCHAR(20);
+	DECLARE vFecha DATE;
+
+	IF EXISTS (
+		SELECT 1 FROM Solicitudes sol
+		JOIN Vacaciones v ON v.situacionId = sol.situacionId
+		JOIN Situaciones s ON s.situacionId = sol.situacionId
+		WHERE sol.trabajadorId = pTrabajadorId
+		  AND sol.estadoSolicitud = 'aceptado'
+		  AND YEAR(s.fechaInicio) = pAnio
+	) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador ya tiene vacaciones asignadas ese año';
+	END IF;
+
+	SET vMes = fMesVacaciones(pTrabajadorId, pAnio);
+	SET vFecha = MAKEDATE(pAnio, 1) + INTERVAL (fNumeroMesVacaciones(vMes) - 1) MONTH;
+
+	CALL pCrearVacaciones(pTrabajadorId, vFecha, vMes, CURDATE(), 'aceptado',
+	                      'Rotación anual de vacaciones (R.N.06)', pSituacionId);
+END //
+
+CREATE OR REPLACE PROCEDURE pBorrarTrabajador (
+	IN pTrabajadorId INT
+)
+BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		DROP TEMPORARY TABLE IF EXISTS tmpSituacionesBorrar;
+		RESIGNAL;
+	END;
+
+	IF NOT EXISTS (SELECT 1 FROM Trabajadores WHERE trabajadorId = pTrabajadorId) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador no existe';
+	END IF;
+	IF EXISTS (SELECT 1 FROM Tarjetas WHERE trabajadorId = pTrabajadorId) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador tiene fichajes y no se puede borrar (R.N.10)';
+	END IF;
+
+	DROP TEMPORARY TABLE IF EXISTS tmpSituacionesBorrar;
+	CREATE TEMPORARY TABLE tmpSituacionesBorrar (situacionId INT PRIMARY KEY);
+
+	START TRANSACTION;
+		INSERT IGNORE INTO tmpSituacionesBorrar
+			SELECT situacionId FROM Solicitudes            WHERE trabajadorId = pTrabajadorId
+			UNION SELECT situacionId FROM TrabajadoresFaltas     WHERE trabajadorId = pTrabajadorId
+			UNION SELECT situacionId FROM TrabajadoresDescansos  WHERE trabajadorId = pTrabajadorId
+			UNION SELECT situacionId FROM TrabajadoresLicencias  WHERE trabajadorId = pTrabajadorId;
+
+		DELETE FROM Trabajadores WHERE trabajadorId = pTrabajadorId;
+
+		DELETE FROM Situaciones
+		WHERE situacionId IN (SELECT situacionId FROM tmpSituacionesBorrar)
+		  AND NOT EXISTS (SELECT 1 FROM Solicitudes           x WHERE x.situacionId = Situaciones.situacionId)
+		  AND NOT EXISTS (SELECT 1 FROM TrabajadoresFaltas    x WHERE x.situacionId = Situaciones.situacionId)
+		  AND NOT EXISTS (SELECT 1 FROM TrabajadoresDescansos x WHERE x.situacionId = Situaciones.situacionId)
+		  AND NOT EXISTS (SELECT 1 FROM TrabajadoresLicencias x WHERE x.situacionId = Situaciones.situacionId);
+	COMMIT;
+
+	DROP TEMPORARY TABLE IF EXISTS tmpSituacionesBorrar;
+END //
+
+DELIMITER ;
