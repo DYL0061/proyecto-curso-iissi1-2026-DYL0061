@@ -43,7 +43,7 @@ CREATE TABLE Trabajadores (
 CREATE TABLE Contratos (
     contratoId INT PRIMARY KEY AUTO_INCREMENT,
     fechaInicio DATE NOT NULL,
-    fechaFin DATE NOT NULL,
+    fechaFin DATE,
     trabajadorId INT NOT NULL,
     CHECK (fechaFin >= fechaInicio),
     FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
