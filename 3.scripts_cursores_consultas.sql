@@ -1,31 +1,27 @@
 --Consultas
 
--- RF.01: Situación de toda la plantilla en una fecha concreta (ej. '2026-04-03')
+-- RF.01 Consultar la situación diaria de la plantilla
 SELECT t.trabajadorId,
        t.nombre,
        t.apellidos,
-       t.tipoTrabajador,
        fSituacionTrabajadorDia(t.trabajadorId, '2026-04-03') AS situacion
 FROM Trabajadores t
 ORDER BY t.apellidos, t.nombre;
 
--- RF.02: Trabajadores disponibles (ni ausentes ni en descanso ni trabajando) en una fecha
+-- RF.02 Trabajadores disponibles en una fecha 
 SELECT t.trabajadorId,
        t.nombre,
        t.apellidos,
-       t.tipoTrabajador
 FROM Trabajadores t
 WHERE fSituacionTrabajadorDia(t.trabajadorId, '2026-04-03') = 'libre'
 ORDER BY t.apellidos, t.nombre;
 
--- RF.03: Asignación por área y noche (incluyendo refuerzo diferenciado)
+-- RF.03 Asignación de área al trabajador
 SELECT a.nombre AS area,
        s.fechaInicio,
        trb.trabajadorId,
        trb.nombre,
        trb.apellidos,
-       trb.tipoTrabajador,
-       CASE WHEN trb.tipoTrabajador = 'refuerzo' THEN 'Sí' ELSE 'No' END AS esRefuerzo,
        tar.fechaEntrada,
        tar.horaEntrada,
        tar.fechaSalida,
@@ -38,7 +34,7 @@ JOIN Trabajadores trb ON trb.trabajadorId = tar.trabajadorId
 WHERE s.fechaInicio = '2026-04-03'
 ORDER BY a.nombre, trb.apellidos;
 
--- RF.04: Áreas sin cubrir en una noche concreta (RN.02)
+-- RF.04: Listar los puestos sin cubrir
 SELECT a.areaId,
        a.nombre AS area,
        a.nTrabajadoresNecesarios,
@@ -49,6 +45,40 @@ LEFT JOIN Tarjetas tar ON tar.areaId = a.areaId
 LEFT JOIN Situaciones s ON s.situacionId = tar.situacionId AND s.fechaInicio = '2026-04-03'
 GROUP BY a.areaId, a.nombre, a.nTrabajadoresNecesarios
 HAVING COUNT(tar.tarjetaId) < a.nTrabajadoresNecesarios;
+
+-- R.F.05. Consultar día concreto
+SELECT t.trabajadorId,
+       t.nombre,
+       t.apellidos,
+       fSituacionTrabajadorDia(t.trabajadorId, '2026-04-03') AS situacion,
+       a.nombre AS area,
+       CASE WHEN f.festivoId IS NULL THEN 'No' ELSE CONCAT('Sí: ', f.nombre) END AS festivo
+FROM Trabajadores t
+LEFT JOIN (Tarjetas tar
+           JOIN Situaciones s ON s.situacionId = tar.situacionId
+                             AND s.fechaInicio = '2026-04-03')
+       ON tar.trabajadorId = t.trabajadorId
+LEFT JOIN Areas a ON a.areaId = tar.areaId
+LEFT JOIN Festivos f ON f.dia = '2026-04-03'
+ORDER BY t.apellidos, t.nombre
+
+
+-- R.F.06. Consultar la ficha y los permisos pendientes de un trabajador
+SELECT t.trabajadorId,
+       t.nombre,
+       t.apellidos,
+       t.dni,
+       t.telefono,
+       t.fechaIngreso,
+       t.nPermisosDisfrutados AS permisosDisfrutados,
+       t.nPermisosPendientes AS permisosPendientes,
+       (SELECT COUNT(*)
+        FROM Solicitudes sol
+        JOIN Permisos p ON p.situacionId = sol.situacionId
+        WHERE sol.trabajadorId = t.trabajadorId
+          AND sol.estadoSolicitud = 'pendiente') AS permisosSolicitadosPendientes
+FROM Trabajadores t
+WHERE t.trabajadorId = 1;
 
 -- RF.07: Solicitudes pendientes
 SELECT sol.solicitudId,
@@ -63,6 +93,34 @@ JOIN Trabajadores t ON t.trabajadorId = sol.trabajadorId
 JOIN Situaciones s ON s.situacionId = sol.situacionId
 WHERE sol.estadoSolicitud = 'pendiente'
 ORDER BY sol.diaSolicitado;
+
+-- R.F.08. Consultar el cuadrante de vacaciones y los sustitutos necesarios
+SELECT v.mes,
+       GROUP_CONCAT(CONCAT(v.nombre, ' ', v.apellidos) ORDER BY v.apellidos SEPARATOR ', ') AS trabajadoresDeVacaciones,
+       COUNT(*) AS sustitutosNecesarios
+FROM (SELECT t.nombre,t.apellidos,fMesVacaciones(t.trabajadorId, 2026) AS mes
+FROM Trabajadores t) v
+GROUP BY v.mes
+ORDER BY FIELD(v.mes, 'julio', 'agosto', 'septiembre');
+
+-- R.F.09. Consultar los fichajes y las horas de un trabajador
+SELECT tar.tarjetaId,
+       a.nombre AS area,
+       tar.fechaEntrada,
+       tar.horaEntrada,
+       tar.fechaSalida,
+       tar.horaSalida,
+       ROUND(TIMESTAMPDIFF(MINUTE, TIMESTAMP(tar.fechaEntrada, tar.horaEntrada),
+                                   TIMESTAMP(tar.fechaSalida, tar.horaSalida)) / 60, 2) AS horas,
+       ROUND(SUM(TIMESTAMPDIFF(MINUTE, TIMESTAMP(tar.fechaEntrada, tar.horaEntrada),
+                                       TIMESTAMP(tar.fechaSalida, tar.horaSalida)))
+             OVER (ORDER BY tar.fechaEntrada, tar.tarjetaId) / 60, 2) AS horasAcumuladas,
+       fHorasTrabajadas(tar.trabajadorId, '2026-01-01', '2026-12-31') AS totalHorasPeriodo
+FROM Tarjetas tar
+JOIN Areas a ON a.areaId = tar.areaId
+WHERE tar.trabajadorId = 1
+  AND tar.fechaEntrada BETWEEN '2026-01-01' AND '2026-12-31'
+ORDER BY tar.fechaEntrada, tar.tarjetaId;
 
 -- RF.10: Faltas en un periodo (RN.11)
 SELECT t.trabajadorId,
@@ -84,6 +142,22 @@ FROM Uniformes u
 WHERE u.trabajadorId IS NOT NULL
 GROUP BY u.tipoUniforme, u.talla
 ORDER BY u.tipoUniforme, u.talla;
+
+-- R.F.12. Consultar el estadillo mensual
+WITH RECURSIVE dias (dia) AS (
+    SELECT DATE('2026-04-01')
+    UNION ALL
+    SELECT dia + INTERVAL 1 DAY FROM dias WHERE dia < LAST_DAY('2026-04-01')
+)
+SELECT t.trabajadorId,
+       t.nombre,
+       t.apellidos,
+       GROUP_CONCAT(COALESCE(fCodigoEstadillo(fSituacionTrabajadorDia(t.trabajadorId, d.dia)), '-')
+                    ORDER BY d.dia SEPARATOR ' ') AS estadillo
+FROM Trabajadores t
+CROSS JOIN dias d
+GROUP BY t.trabajadorId, t.nombre, t.apellidos
+ORDER BY t.apellidos, t.nombre;
 
 -- RF.13: Festivos trabajados por cada trabajador en un año
 SELECT t.trabajadorId,
