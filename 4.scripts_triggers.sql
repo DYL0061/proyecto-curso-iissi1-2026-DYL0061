@@ -1,8 +1,7 @@
-    DELIMITER //
+DELIMITER //
 
--- ============================================================================
 -- 1. CONTRATOS: Validar que fechaFin sea posterior o igual a fechaInicio
--- ============================================================================
+
 CREATE OR REPLACE TRIGGER trContratosFechasBI
 BEFORE INSERT ON Contratos
 FOR EACH ROW
@@ -21,11 +20,9 @@ BEGIN
 	END IF;
 END //
 
-
--- ============================================================================
 -- 2. TARJETAS (FICHAJES): Validar coherencia horaria (fechaSalida >= fechaEntrada)
 --    y que no se solapen dos turnos del mismo trabajador
--- ============================================================================
+
 CREATE OR REPLACE TRIGGER trTarjetasValidacionBI
 BEFORE INSERT ON Tarjetas
 FOR EACH ROW
@@ -57,10 +54,8 @@ BEGIN
 	END IF;
 END //
 
-
--- ============================================================================
 -- 3. TRABAJADORES: Evitar contadores de permisos negativos
--- ============================================================================
+
 CREATE OR REPLACE TRIGGER trTrabajadoresPermisosBI
 BEFORE INSERT ON Trabajadores
 FOR EACH ROW
@@ -79,10 +74,8 @@ BEGIN
 	END IF;
 END //
 
-
--- ============================================================================
 -- 4. SOLICITUDES (R.N.03): Un permiso no puede tener diaDisfrutado si no está aceptado
--- ============================================================================
+
 CREATE OR REPLACE TRIGGER trSolicitudesPermisoBI
 BEFORE INSERT ON Solicitudes
 FOR EACH ROW
@@ -102,10 +95,9 @@ BEGIN
 END //
 
 
--- ============================================================================
 -- 5. SOLAPAMIENTO DE SITUACIONES: Evitar que un trabajador tenga dos situaciones
 --    el mismo día (ej. fichar trabajando estando de baja, vacaciones o descanso)
--- ============================================================================
+
 CREATE OR REPLACE TRIGGER trSolapamientoTarjetaBI
 BEFORE INSERT ON Tarjetas
 FOR EACH ROW
