@@ -193,7 +193,7 @@ CREATE TABLE Tarjetas (
 	situacionId INT NOT NULL,
 	trabajadorId INT NOT NULL,
 	areaId INT NOT NULL,
-	UNIQUE(trabajadorId, situacionId)
+	UNIQUE(trabajadorId, situacionId),
 	CHECK (
 		fechaSalida > fechaEntrada OR
 		(fechaSalida = fechaEntrada AND horaSalida > horaEntrada)
