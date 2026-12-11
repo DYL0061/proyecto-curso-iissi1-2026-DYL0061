@@ -43,7 +43,7 @@ CREATE TABLE Contratos (
     fechaInicio DATE NOT NULL,
     fechaFin DATE,
     trabajadorId INT NOT NULL,
-    CHECK (fechaFin >= fechaInicio),
+    CHECK (fechaFin IS NULL OR fechaFin >= fechaInicio),
     FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(trabajadorId)
         ON UPDATE CASCADE 
 		ON DELETE CASCADE
@@ -112,6 +112,7 @@ CREATE TABLE Permisos (
 	situacionId INT PRIMARY KEY,
 	festivoId INT NOT NULL,
 	FOREIGN KEY (situacionId) REFERENCES Solicitables(situacionId)
+		ON UPDATE CASCADE
 		ON DELETE CASCADE,
 	FOREIGN KEY (festivoId) REFERENCES Festivos(festivoId)
 		ON UPDATE CASCADE 
@@ -193,7 +194,7 @@ CREATE TABLE Tarjetas (
 	situacionId INT NOT NULL,
 	trabajadorId INT NOT NULL,
 	areaId INT NOT NULL,
-	UNIQUE(trabajadorId, situacionId)
+	UNIQUE(trabajadorId, situacionId),
 	CHECK (
 		fechaSalida > fechaEntrada OR
 		(fechaSalida = fechaEntrada AND horaSalida > horaEntrada)

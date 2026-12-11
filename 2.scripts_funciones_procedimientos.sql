@@ -274,7 +274,7 @@ BEGIN
 	END IF;
 
     IF vDuracion IS NULL THEN
-        RETURN DATE_ADD(vInicio, INTERVAL 1 DAY)
+        RETURN DATE_ADD(vInicio, INTERVAL 1 DAY);
     END IF;
 
 	IF vDuracion IS NOT NULL THEN
@@ -283,18 +283,7 @@ BEGIN
 	RETURN vInicio;
 END //
 
-/*CREATE OR REPLACE FUNCTION fDuracionSituacion (pSituacionId INT)
-RETURNS INT
-READS SQL DATA
-BEGIN
-	DECLARE vInicio DATE;
-	SELECT fechaInicio INTO vInicio FROM Situaciones WHERE situacionId = pSituacionId;
-	IF vInicio IS NULL THEN
-		RETURN NULL;
-	END IF;
-	RETURN DATEDIFF(fFechaFinSituacion(pSituacionId), vInicio) + 1;
-END //
-*/
+
 CREATE OR REPLACE FUNCTION fCodigoEstadillo (pTipo VARCHAR(20))
 RETURNS CHAR(1)
 DETERMINISTIC
@@ -320,6 +309,18 @@ BEGIN
 		WHEN 'agosto'     THEN 'septiembre'
 		WHEN 'septiembre' THEN 'julio'
 		ELSE 'julio'
+	END;
+END //
+
+CREATE OR REPLACE FUNCTION fNumeroMesVacaciones (pMes VARCHAR(20))
+RETURNS INT
+DETERMINISTIC
+BEGIN
+	RETURN CASE pMes
+		WHEN 'julio'      THEN 7
+		WHEN 'agosto'     THEN 8
+		WHEN 'septiembre' THEN 9
+		ELSE 7
 	END;
 END //
 
@@ -427,6 +428,37 @@ BEGIN
 	END IF;
 END //
 
+CREATE OR REPLACE VIEW vSituacionesTrabajador AS
+SELECT u.trabajadorId,
+       u.situacionId,
+       u.tipo,
+       s.fechaInicio,
+       CASE
+           WHEN u.tipo IN ('vacaciones', 'baja', 'licencia') THEN fFechaFinSituacion(u.situacionId)
+           ELSE s.fechaInicio
+       END AS fechaFin
+FROM (
+	SELECT sol.trabajadorId, sol.situacionId, 'vacaciones' AS tipo
+	FROM Solicitudes sol JOIN Vacaciones v ON v.situacionId = sol.situacionId
+	WHERE sol.estadoSolicitud = 'aceptado'
+	UNION ALL
+	SELECT sol.trabajadorId, sol.situacionId, 'permiso'
+	FROM Solicitudes sol JOIN Permisos p ON p.situacionId = sol.situacionId
+	WHERE sol.estadoSolicitud = 'aceptado'
+	UNION ALL
+	SELECT sol.trabajadorId, sol.situacionId, 'baja'
+	FROM Solicitudes sol JOIN Bajas b ON b.situacionId = sol.situacionId
+	WHERE sol.estadoSolicitud = 'aceptado'
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'licencia' FROM TrabajadoresLicencias
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'falta' FROM TrabajadoresFaltas
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'descanso' FROM TrabajadoresDescansos
+	UNION ALL
+	SELECT trabajadorId, situacionId, 'trabajo' FROM Tarjetas
+) u
+JOIN Situaciones s ON s.situacionId = u.situacionId //
 
 CREATE OR REPLACE FUNCTION fSituacionTrabajadorDia (pTrabajadorId INT, pFecha DATE)
 RETURNS VARCHAR(20)
@@ -442,6 +474,8 @@ BEGIN
 	LIMIT 1;
 	RETURN COALESCE(vTipo, 'libre');
 END //
+
+-- Procedimientos de creación
 
 CREATE OR REPLACE PROCEDURE pCrearVacaciones (
 	IN pTrabajadorId INT,
@@ -602,8 +636,12 @@ BEGIN
 		RESIGNAL;
 	END;
 	START TRANSACTION;
-		INSERT IGNORE INTO TrabajosAreas (situacionId, areaId)
-		VALUES (pSituacionId, pAreaId);
+		IF NOT EXISTS (
+			SELECT 1 FROM TrabajosAreas
+			WHERE situacionId = pSituacionId AND areaId = pAreaId
+		) THEN
+			CALL pInsertarTrabajoArea(pSituacionId, pAreaId);
+		END IF;
 		CALL pInsertarTarjeta(pFechaEntrada, pFechaSalida, pHoraEntrada, pHoraSalida,
 		                      pSituacionId, pTrabajadorId, pAreaId);
 	COMMIT;
@@ -715,7 +753,6 @@ BEGIN
 	DECLARE EXIT HANDLER FOR SQLEXCEPTION
 	BEGIN
 		ROLLBACK;
-		DROP TEMPORARY TABLE IF EXISTS tmpSituacionesBorrar;
 		RESIGNAL;
 	END;
 
@@ -726,27 +763,19 @@ BEGIN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador tiene fichajes y no se puede borrar (R.N.10)';
 	END IF;
 
-	DROP TEMPORARY TABLE IF EXISTS tmpSituacionesBorrar;
-	CREATE TEMPORARY TABLE tmpSituacionesBorrar (situacionId INT PRIMARY KEY);
-
 	START TRANSACTION;
-		INSERT IGNORE INTO tmpSituacionesBorrar
-			SELECT situacionId FROM Solicitudes            WHERE trabajadorId = pTrabajadorId
-			UNION SELECT situacionId FROM TrabajadoresFaltas     WHERE trabajadorId = pTrabajadorId
-			UNION SELECT situacionId FROM TrabajadoresDescansos  WHERE trabajadorId = pTrabajadorId
-			UNION SELECT situacionId FROM TrabajadoresLicencias  WHERE trabajadorId = pTrabajadorId;
+		DELETE FROM Situaciones
+		WHERE (
+			EXISTS (SELECT 1 FROM Solicitudes s WHERE s.situacionId = Situaciones.situacionId AND s.trabajadorId = pTrabajadorId)
+			OR EXISTS (SELECT 1 FROM TrabajadoresFaltas tf WHERE tf.situacionId = Situaciones.situacionId AND tf.trabajadorId = pTrabajadorId)
+			OR EXISTS (SELECT 1 FROM TrabajadoresDescansos td WHERE td.situacionId = Situaciones.situacionId AND td.trabajadorId = pTrabajadorId)
+			OR EXISTS (SELECT 1 FROM TrabajadoresLicencias tl WHERE tl.situacionId = Situaciones.situacionId AND tl.trabajadorId = pTrabajadorId)
+		)
+		AND NOT EXISTS (SELECT 1 FROM Solicitudes s WHERE s.situacionId = Situaciones.situacionId AND s.trabajadorId <> pTrabajadorId)
+		AND NOT EXISTS (SELECT 1 FROM TrabajadoresFaltas tf WHERE tf.situacionId = Situaciones.situacionId AND tf.trabajadorId <> pTrabajadorId)
+		AND NOT EXISTS (SELECT 1 FROM TrabajadoresDescansos td WHERE td.situacionId = Situaciones.situacionId AND td.trabajadorId <> pTrabajadorId)
+		AND NOT EXISTS (SELECT 1 FROM TrabajadoresLicencias tl WHERE tl.situacionId = Situaciones.situacionId AND tl.trabajadorId <> pTrabajadorId);
 
 		DELETE FROM Trabajadores WHERE trabajadorId = pTrabajadorId;
-
-		DELETE FROM Situaciones
-		WHERE situacionId IN (SELECT situacionId FROM tmpSituacionesBorrar)
-		  AND NOT EXISTS (SELECT 1 FROM Solicitudes           x WHERE x.situacionId = Situaciones.situacionId)
-		  AND NOT EXISTS (SELECT 1 FROM TrabajadoresFaltas    x WHERE x.situacionId = Situaciones.situacionId)
-		  AND NOT EXISTS (SELECT 1 FROM TrabajadoresDescansos x WHERE x.situacionId = Situaciones.situacionId)
-		  AND NOT EXISTS (SELECT 1 FROM TrabajadoresLicencias x WHERE x.situacionId = Situaciones.situacionId);
 	COMMIT;
-
-	DROP TEMPORARY TABLE IF EXISTS tmpSituacionesBorrar;
 END //
-
-DELIMITER ;

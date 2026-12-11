@@ -226,7 +226,7 @@ Como encargado del personal, quiero almacenar la situación de cada trabajador c
 
 ##### *Prueba de aceptación*
 
-- No se puede registrar una situación sin trabajador o sin fecha.
+- No se puede registrar una situación sin fecha.
 - Un trabajador no puede tener dos situaciones distintas el mismo día.
 
 ##### R.I.04. Asignación de un área
