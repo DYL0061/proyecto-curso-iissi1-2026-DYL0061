@@ -1,7 +1,3 @@
-DROP PROCEDURE IF EXISTS pInsertarTrabajadorSolicitable;
-DROP PROCEDURE IF EXISTS pInsertarTrabajadorTrabajo;
-
-
 -- Procedimientos de Inserción
 
 DELIMITER //

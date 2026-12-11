@@ -1,6 +1,4 @@
--- ============================================================================
--- 1. CONSULTAS DE REQUISITOS FUNCIONALES
--- ============================================================================
+--Consultas
 
 -- RF.01: Situación de toda la plantilla en una fecha concreta (ej. '2026-04-03')
 SELECT t.trabajadorId,
@@ -130,7 +128,6 @@ BEGIN
 			LEAVE bucle_trabajadores;
 		END IF;
 
-		-- Si ya tiene vacaciones aceptadas ese año, se salta; si no, se asignan según RN.06
 		IF NOT EXISTS (
 			SELECT 1
 			FROM Solicitudes sol
