@@ -658,8 +658,6 @@ Otra opción fue crear una única relación para toda la jerarquía. Esta opció
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
-Relación entre los elementos del modelo conceptual y los elementos del modelo tecnológico (tablas, triggers y restricciones declarativas del CREATE TABLE). En la columna **Situación** se incluye toda la jerarquía (Solicitable, Vacaciones, Permiso, Baja, Licencia, Trabajo, Descanso y Falta).
-
 **Tablas**
 
 | Elemento SQL | Trabajador | Contrato | Uniforme | Área | Festivo | Situación | Solicitud | Tarjeta | Requisitos |
