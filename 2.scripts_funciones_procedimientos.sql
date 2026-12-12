@@ -270,7 +270,7 @@ BEGIN
 	END IF;
 
     IF vDuracion IS NULL THEN
-        RETURN DATE_ADD(vInicio, INTERVAL 1 DAY);
+        RETURN vInicio;
     END IF;
 
 	IF vDuracion IS NOT NULL THEN
@@ -425,51 +425,56 @@ BEGIN
 END //
 
 CREATE OR REPLACE VIEW vSituacionesTrabajador AS
-SELECT u.trabajadorId,
-       u.situacionId,
-       u.tipo,
-       s.fechaInicio,
-       CASE
-           WHEN u.tipo IN ('vacaciones', 'baja', 'licencia') THEN fFechaFinSituacion(u.situacionId)
-           ELSE s.fechaInicio
-       END AS fechaFin
+SELECT
+	u.trabajadorId,
+	u.situacionId,
+	u.tipo,
+	s.fechaInicio,
+	CASE
+		WHEN u.tipo IN ('vacaciones', 'baja', 'licencia') THEN fFechaFinSituacion(u.situacionId)
+		ELSE s.fechaInicio
+	END AS fechaFin
 FROM (
 	SELECT sol.trabajadorId, sol.situacionId, 'vacaciones' AS tipo
-	FROM Solicitudes sol JOIN Vacaciones v ON v.situacionId = sol.situacionId
+	FROM Solicitudes sol
+	JOIN Vacaciones v ON v.situacionId = sol.situacionId
 	WHERE sol.estadoSolicitud = 'aceptado'
+
 	UNION ALL
+
 	SELECT sol.trabajadorId, sol.situacionId, 'permiso'
-	FROM Solicitudes sol JOIN Permisos p ON p.situacionId = sol.situacionId
+	FROM Solicitudes sol
+	JOIN Permisos p ON p.situacionId = sol.situacionId
 	WHERE sol.estadoSolicitud = 'aceptado'
+
 	UNION ALL
+
 	SELECT sol.trabajadorId, sol.situacionId, 'baja'
-	FROM Solicitudes sol JOIN Bajas b ON b.situacionId = sol.situacionId
+	FROM Solicitudes sol
+	JOIN Bajas b ON b.situacionId = sol.situacionId
 	WHERE sol.estadoSolicitud = 'aceptado'
+
 	UNION ALL
-	SELECT trabajadorId, situacionId, 'licencia' FROM TrabajadoresLicencias
+
+	SELECT trabajadorId, situacionId, 'licencia'
+	FROM TrabajadoresLicencias
+
 	UNION ALL
-	SELECT trabajadorId, situacionId, 'falta' FROM TrabajadoresFaltas
+
+	SELECT trabajadorId, situacionId, 'falta'
+	FROM TrabajadoresFaltas
+
 	UNION ALL
-	SELECT trabajadorId, situacionId, 'descanso' FROM TrabajadoresDescansos
+
+	SELECT trabajadorId, situacionId, 'descanso'
+	FROM TrabajadoresDescansos
+
 	UNION ALL
-	SELECT trabajadorId, situacionId, 'trabajo' FROM Tarjetas
+
+	SELECT trabajadorId, situacionId, 'trabajo'
+	FROM Tarjetas
 ) u
 JOIN Situaciones s ON s.situacionId = u.situacionId //
-
-CREATE OR REPLACE FUNCTION fSituacionTrabajadorDia (pTrabajadorId INT, pFecha DATE)
-RETURNS VARCHAR(20)
-READS SQL DATA
-BEGIN
-	DECLARE vTipo VARCHAR(20);
-	
-	SELECT tipo INTO vTipo
-	FROM vSituacionesTrabajador
-	WHERE trabajadorId = pTrabajadorId
-	  AND pFecha BETWEEN fechaInicio AND fechaFin
-	ORDER BY fechaInicio, situacionId
-	LIMIT 1;
-	RETURN COALESCE(vTipo, 'libre');
-END //
 
 -- Procedimientos de creación
 
@@ -775,3 +780,5 @@ BEGIN
 		DELETE FROM Trabajadores WHERE trabajadorId = pTrabajadorId;
 	COMMIT;
 END //
+
+DELIMITER;

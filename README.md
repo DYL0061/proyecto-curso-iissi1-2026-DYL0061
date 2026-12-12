@@ -656,31 +656,96 @@ Entre otras opciones barajadas, estaban crear una relación por cada subclase co
 Otra opción fue crear una única relación para toda la jerarquía. Esta opción era la más simple de implementar, pero la que más recursos requería. Al resultar en una relación con una intención muy variada, en la que pocos atributos eran compartidos entre las subclases de las que provenían, preveíamos que la mayoría de estos campos iban a estar vacíos, dándonos una base de datos muy dispersa.
 
 
-
-
-
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+Relación entre los elementos del modelo conceptual y los elementos del modelo tecnológico (tablas, triggers y restricciones declarativas del CREATE TABLE). En la columna **Situación** se incluye toda la jerarquía (Solicitable, Vacaciones, Permiso, Baja, Licencia, Trabajo, Descanso y Falta).
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+**Tablas**
 
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
--- fin entregable 3 --
+| Elemento SQL | Trabajador | Contrato | Uniforme | Área | Festivo | Situación | Solicitud | Tarjeta | Requisitos |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| TABLA-1 Trabajadores | X | | | | | | | | RI.01 |
+| TABLA-2 Contratos | X | X | | | | | | | RI.01 |
+| TABLA-3 Uniformes | X | | X | | | | | | RF.11 |
+| TABLA-4 Areas | | | | X | | | | | RI.02, RN.02 |
+| TABLA-5 Festivos | | | | | X | | | | RI.05 |
+| TABLA-6 Grados | | | | | | X | | | RI.07, RN.05 |
+| TABLA-7 Situaciones | | | | | | X | | | RI.03, RN.01 |
+| TABLA-8 Solicitables | | | | | | X | | | RN.03 |
+| TABLA-9 Vacaciones | | | | | | X | | | RI.08, RN.06 |
+| TABLA-10 Permisos | | | | | X | X | | | RI.06, RN.04 |
+| TABLA-11 Bajas | | | | | | X | | | RN.13 |
+| TABLA-12 Descansos | | | | | | X | | | RI.03 |
+| TABLA-13 Faltas | | | | | | X | | | RN.11 |
+| TABLA-14 Licencias | | | | | | X | | | RI.07, RN.05 |
+| TABLA-15 Trabajos | | | | | X | X | | | RI.04, RF.13 |
+| TABLA-16 Solicitudes | X | | | | | X | X | | RI.09, RN.07, RN.08 |
+| TABLA-17 Tarjetas | X | | | X | | X | | X | RI.10, RN.10 |
+| TABLA-18 TrabajadoresFaltas | X | | | | | X | | | RF.10, RN.11 |
+| TABLA-19 TrabajadoresDescansos | X | | | | | X | | | RI.03 |
+| TABLA-20 TrabajadoresLicencias | X | | | | | X | | | RI.07 |
+| TABLA-21 TrabajosAreas | | | | X | | X | | | RI.04 |
+
+**Triggers**
+
+| Elemento SQL | Trabajador | Contrato | Uniforme | Área | Festivo | Situación | Solicitud | Tarjeta | Requisitos |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| TRIG-1 tContratosFechasAntesInsertar | | X | | | | | | | RI.01 |
+| TRIG-2 tContratosFechasAntesActualizar | | X | | | | | | | RI.01 |
+| TRIG-3 tTarjetasValidacionAntesInsertar | X | | | | | X | | X | RI.04, RI.10 |
+| TRIG-4 tTarjetasValidacionAntesActualizar | X | | | | | X | | X | RI.04, RI.10 |
+| TRIG-5 tTrabajadoresPermisosAntesInsertar | X | | | | | | | | RN.04 |
+| TRIG-6 tTrabajadoresPermisosAntesActualizar | X | | | | | | | | RN.04 |
+| TRIG-7 tSolicitudesPermisoAntesInsertar | | | | | | X | X | | RN.03 |
+| TRIG-8 tSolicitudesPermisoAntesActualizar | | | | | | X | X | | RN.03 |
+| TRIG-9 tSolapamientoTarjetaAntesInsertar | X | | | | | X | | X | RN.01, RF.02 |
+| TRIG-10 tSolapamientoTarjetaAntesActualizar | X | | | | | X | | X | RN.01, RF.02 |
+
+**Restricciones declarativas**
+
+| Elemento SQL | Trabajador | Contrato | Uniforme | Área | Festivo | Situación | Solicitud | Tarjeta | Requisitos |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| CONST-1 Trabajadores: dni NOT NULL UNIQUE | X | | | | | | | | RI.01 |
+| CONST-2 Trabajadores: CHECK tipoTrabajador | X | | | | | | | | RI.01 |
+| CONST-3 Trabajadores: CHECK permisos ≤ 14 | X | | | | | | | | RN.04 |
+| CONST-4 Contratos: CHECK fechaFin ≥ fechaInicio | | X | | | | | | | RI.01 |
+| CONST-5 Uniformes: CHECK tipoUniforme | | | X | | | | | | RF.11 |
+| CONST-6 Areas: nombre UNIQUE, CHECK nTrabajadoresNecesarios > 0 | | | | X | | | | | RI.02 |
+| CONST-7 Festivos: dia UNIQUE | | | | | X | | | | RI.05 |
+| CONST-8 Grados: CHECK grado y duración | | | | | | X | | | RN.05 |
+| CONST-9 Vacaciones: CHECK mes | | | | | | X | | | RN.06 |
+| CONST-10 Bajas: duracion DEFAULT 1, CHECK > 0 | | | | | | X | | | RN.13 |
+| CONST-11 Licencias: gradoId NOT NULL | | | | | | X | | | RI.07 |
+| CONST-12 Permisos: festivoId NOT NULL | | | | | X | X | | | RI.05 |
+| CONST-13 Solicitudes: estadoSolicitud DEFAULT 'pendiente', CHECK | | | | | | | X | | RI.09 |
+| CONST-14 Solicitudes: CHECK diaDisfrutado ≥ diaSolicitado | | | | | | | X | | RI.06 |
+| CONST-15 Tarjetas: CHECK salida posterior a entrada | | | | | | | | X | RI.10 |
+| CONST-16 Tarjetas: UNIQUE(trabajadorId, situacionId) | X | | | | | X | | X | RI.04 |
 
 ## Referencias
 
+**Material de la asignatura**
+- Apuntes y transparencias de Introducción a la Ingeniería del Software y los Sistemas de Información I (IISSI-1), Universidad de Sevilla, curso 2026/27.
+- Norma del proyecto de IISSI-1 ([NORMA.md](NORMA.md)).
+
+**Información del cliente**
+- Entrevista con el encargado de limpieza del turno de noche del Hospital Universitario Virgen del Rocío ([Transcripción](Anexo/Transcripción.md)).
+- Documentos aportados por el cliente: estadillo, tallas, zonas de trabajo por mes y días festivos por empleado (carpeta [Imágenes](Imágenes/)).
+
+**Documentación técnica**
+- MariaDB Knowledge Base. CREATE PROCEDURE: https://mariadb.com/kb/en/create-procedure/
+- MariaDB Knowledge Base. CREATE FUNCTION: https://mariadb.com/kb/en/create-function/
+- MariaDB Knowledge Base. CREATE TRIGGER: https://mariadb.com/kb/en/create-trigger/
+- MariaDB Knowledge Base. Cursors: https://mariadb.com/kb/en/programmatic-compound-statements-cursors/
+
+**Herramientas**
+- draw.io: diagramas UML de clases y de objetos.
+- Visual Studio Code: edición de los scripts y del README.
+- GitHub: gestión del proyecto y control de versiones.
+
+**Uso de herramientas de IA**
+- Se ha utilizado un asistente de IA (Claude) como apoyo para revisar y corregir el script 2(debido
+a su extensión). Todo el contenido ha sido revisado y probado por el grupo.
+
+**Imágenes del glosario**
+- Unsplash (https://unsplash.com), iStock, Freepik y otras fuentes web, enlazadas en cada imagen del glosario.

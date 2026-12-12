@@ -1,8 +1,10 @@
 DELIMITER //
+-- Triggers
 
--- 1. CONTRATOS: Validar que fechaFin sea posterior o igual a fechaInicio
+-- 1. Contratos. Comprobar que la fechaFin del contrato es nula o es posterior a la fechaInicio
+-- del contrato
 
-CREATE OR REPLACE TRIGGER trContratosFechasBI
+CREATE OR REPLACE TRIGGER tContratosFechasAntesInsertar
 BEFORE INSERT ON Contratos
 FOR EACH ROW
 BEGIN
@@ -11,7 +13,7 @@ BEGIN
 	END IF;
 END //
 
-CREATE OR REPLACE TRIGGER trContratosFechasBU
+CREATE OR REPLACE TRIGGER tContratosFechasAntesActualizar
 BEFORE UPDATE ON Contratos
 FOR EACH ROW
 BEGIN
@@ -20,10 +22,10 @@ BEGIN
 	END IF;
 END //
 
--- 2. TARJETAS (FICHAJES): Validar coherencia horaria (fechaSalida >= fechaEntrada)
---    y que no se solapen dos turnos del mismo trabajador
+-- 2. Tarjetas. Comprobar que la fecha y hora de salida es posterior a la de entrada
+-- y evitar que se solapen dos turnos del mismo trabajador
 
-CREATE OR REPLACE TRIGGER trTarjetasValidacionBI
+CREATE OR REPLACE TRIGGER tTarjetasValidacionAntesInsertar
 BEFORE INSERT ON Tarjetas
 FOR EACH ROW
 BEGIN
@@ -36,14 +38,14 @@ BEGIN
 	IF EXISTS (
 		SELECT 1 FROM Tarjetas t
 		WHERE t.trabajadorId = NEW.trabajadorId
-		  AND t.fechaEntrada = NEW.fechaEntrada
-		  AND t.situacionId <> NEW.situacionId
+			AND t.fechaEntrada = NEW.fechaEntrada
+			AND t.situacionId <> NEW.situacionId
 	) THEN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador ya tiene un fichaje registrado para esa misma noche';
 	END IF;
 END //
 
-CREATE OR REPLACE TRIGGER trTarjetasValidacionBU
+CREATE OR REPLACE TRIGGER tTarjetasValidacionAntesActualizar
 BEFORE UPDATE ON Tarjetas
 FOR EACH ROW
 BEGIN
@@ -52,11 +54,20 @@ BEGIN
 			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La fecha y hora de salida deben ser posteriores a las de entrada';
 		END IF;
 	END IF;
+	
+	IF EXISTS (
+		SELECT 1 FROM Tarjetas t
+		WHERE t.trabajadorId = NEW.trabajadorId
+		AND t.fechaEntrada = NEW.fechaEntrada
+		AND t.tarjetaId <> NEW.tarjetaId
+	) THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador ya tiene un fichaje registrado para esa misma noche';
+	END IF;
 END //
 
--- 3. TRABAJADORES: Evitar contadores de permisos negativos
+-- 3. Trabajadores. Evitar contadores de permisos negativos
 
-CREATE OR REPLACE TRIGGER trTrabajadoresPermisosBI
+CREATE OR REPLACE TRIGGER tTrabajadoresPermisosAntesInsertar
 BEFORE INSERT ON Trabajadores
 FOR EACH ROW
 BEGIN
@@ -65,7 +76,7 @@ BEGIN
 	END IF;
 END //
 
-CREATE OR REPLACE TRIGGER trTrabajadoresPermisosBU
+CREATE OR REPLACE TRIGGER tTrabajadoresPermisosAntesActualizar
 BEFORE UPDATE ON Trabajadores
 FOR EACH ROW
 BEGIN
@@ -74,9 +85,9 @@ BEGIN
 	END IF;
 END //
 
--- 4. SOLICITUDES (R.N.03): Un permiso no puede tener diaDisfrutado si no está aceptado
+-- 4. Solicitudes. Un permiso no puede tener diaDisfrutado si no está aceptado
 
-CREATE OR REPLACE TRIGGER trSolicitudesPermisoBI
+CREATE OR REPLACE TRIGGER tSolicitudesPermisoAntesInsertar
 BEFORE INSERT ON Solicitudes
 FOR EACH ROW
 BEGIN
@@ -85,7 +96,7 @@ BEGIN
 	END IF;
 END //
 
-CREATE OR REPLACE TRIGGER trSolicitudesPermisoBU
+CREATE OR REPLACE TRIGGER tSolicitudesPermisoAntesActualizar
 BEFORE UPDATE ON Solicitudes
 FOR EACH ROW
 BEGIN
@@ -95,10 +106,9 @@ BEGIN
 END //
 
 
--- 5. SOLAPAMIENTO DE SITUACIONES: Evitar que un trabajador tenga dos situaciones
---    el mismo día (ej. fichar trabajando estando de baja, vacaciones o descanso)
+-- 5. Solapamiento de Situaciones. Evitar que un trabajador tenga dos situaciones el mismo día 
 
-CREATE OR REPLACE TRIGGER trSolapamientoTarjetaBI
+CREATE OR REPLACE TRIGGER tSolapamientoTarjetaAntesInsertar
 BEFORE INSERT ON Tarjetas
 FOR EACH ROW
 BEGIN
@@ -107,4 +117,12 @@ BEGIN
 	END IF;
 END //
 
+CREATE OR REPLACE TRIGGER tSolapamientoTarjetaAntesActualizar
+BEFORE UPDATE ON Tarjetas
+FOR EACH ROW
+BEGIN
+	IF fSituacionTrabajadorDia(NEW.trabajadorId, NEW.fechaEntrada) NOT IN ('libre', 'trabajo') THEN
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador no está disponible en esa fecha (tiene baja, vacaciones, permiso, licencia, descanso o falta)';
+	END IF;
+END //
 DELIMITER ;
