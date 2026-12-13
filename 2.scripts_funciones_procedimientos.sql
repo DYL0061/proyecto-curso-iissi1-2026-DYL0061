@@ -476,6 +476,49 @@ FROM (
 ) u
 JOIN Situaciones s ON s.situacionId = u.situacionId //
 
+CREATE OR REPLACE FUNCTION fSituacionTrabajadorDia (pTrabajadorId INT, pFecha DATE)
+RETURNS VARCHAR(20)
+READS SQL DATA
+BEGIN
+	IF EXISTS (SELECT 1 FROM vSituacionesTrabajador
+	           WHERE trabajadorId = pTrabajadorId AND tipo = 'baja'
+	             AND pFecha BETWEEN fechaInicio AND fechaFin) THEN
+		RETURN 'baja';
+	END IF;
+	IF EXISTS (SELECT 1 FROM vSituacionesTrabajador
+	           WHERE trabajadorId = pTrabajadorId AND tipo = 'licencia'
+	             AND pFecha BETWEEN fechaInicio AND fechaFin) THEN
+		RETURN 'licencia';
+	END IF;
+	IF EXISTS (SELECT 1 FROM vSituacionesTrabajador
+	           WHERE trabajadorId = pTrabajadorId AND tipo = 'vacaciones'
+	             AND pFecha BETWEEN fechaInicio AND fechaFin) THEN
+		RETURN 'vacaciones';
+	END IF;
+	IF EXISTS (SELECT 1 FROM vSituacionesTrabajador
+	           WHERE trabajadorId = pTrabajadorId AND tipo = 'permiso'
+	             AND pFecha BETWEEN fechaInicio AND fechaFin) THEN
+		RETURN 'permiso';
+	END IF;
+	IF EXISTS (SELECT 1 FROM vSituacionesTrabajador
+	           WHERE trabajadorId = pTrabajadorId AND tipo = 'falta'
+	             AND pFecha BETWEEN fechaInicio AND fechaFin) THEN
+		RETURN 'falta';
+	END IF;
+	IF EXISTS (SELECT 1 FROM vSituacionesTrabajador
+	           WHERE trabajadorId = pTrabajadorId AND tipo = 'descanso'
+	             AND pFecha BETWEEN fechaInicio AND fechaFin) THEN
+		RETURN 'descanso';
+	END IF;
+	IF EXISTS (SELECT 1 FROM vSituacionesTrabajador
+	           WHERE trabajadorId = pTrabajadorId AND tipo = 'trabajo'
+	             AND pFecha BETWEEN fechaInicio AND fechaFin) THEN
+		RETURN 'trabajo';
+	END IF;
+	RETURN 'libre';
+END //
+
+
 -- Procedimientos de creación
 
 CREATE OR REPLACE PROCEDURE pCrearVacaciones (
