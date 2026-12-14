@@ -294,60 +294,116 @@ Como encargado del personal, quiero almacenar la tarjeta de cada trabajador, sus
 - Una tarjeta pertenece a un único trabajador.
 - No se acepta una hora de salida anterior a la de entrada.
 
-
 #### 4.1.2. Reglas de negocio
 
-##### R.N.01. Una única situación por trabajador y día 
+##### R.N.01. Una única situación por trabajador y día
 
 Un trabajador solo puede tener una situación laboral en una fecha concreta, aunque muchas a lo largo de su vida.
+
+##### *Prueba de aceptación*
+
+- Si un trabajador está de descanso, vacaciones, permiso, licencia, baja o falta un día, no se le puede registrar un fichaje ese día.
 
 ##### R.N.02. Cobertura nocturna mínima
 
 Cada noche deben estar cubiertas todas las áreas: 2 trabajadores en cocina, 2 en maternal, 1 en infantil y 2 en traumatología, más una persona de refuerzo que ocupa el puesto que quede vacío.
 
+##### *Prueba de aceptación*
+
+- El 03/04/2026, con 2 trabajadores en cocina y 3 en maternal (uno de ellos de refuerzo), el listado de puestos sin cubrir muestra infantil (falta 1) y traumatología (faltan 2).
+
 ##### R.N.03. Solicitud previa
 
 Para poder disfrutar un permiso, cambiar la fecha de las vacaciones, o darse de baja, primero hay que solicitarlo.
+
+##### *Prueba de aceptación*
+
+- No se puede registrar el día disfrutado de un permiso cuya solicitud está pendiente o rechazada.
 
 ##### R.N.04. Permisos anuales
 
 Cada trabajador dispone de 14 permisos anuales a disfrutar, y a cambio, ha de trabajar 14 festivos.
 
+##### *Prueba de aceptación*
+
+- La suma de permisos disfrutados y pendientes de un trabajador nunca supera 14.
+- Un trabajador sin permisos pendientes no puede disfrutar ninguno más.
+
 ##### R.N.05. Duración de las licencias
 
-Por ley, las licencias duran 5 dias(primer grado), 3 dias(segundo grado) o 1 dia(motivos propios).No hay límite anual
+Por ley, las licencias duran 5 días (primer grado), 3 días (segundo grado) o 1 día (motivos propios). No hay límite anual.
+
+##### *Prueba de aceptación*
+
+- Una licencia de primer grado que empieza el 11/11/2026 termina el 15/11/2026.
+- No se acepta un grado 1 con una duración distinta de 5 días.
 
 ##### R.N.06. Rotación de las vacaciones
 
 Las vacaciones rotan cada año: julio, agosto, septiembre y vuelta a empezar. Las nuevas incorporaciones, por defecto, comenzarán con sus vacaciones en julio.
 
+##### *Prueba de aceptación*
+
+- Quien tuvo vacaciones en julio de 2025 las tiene en agosto en 2026 y en septiembre en 2027.
+- Un trabajador sin vacaciones anteriores las tiene en julio.
+
 ##### R.N.07. Solicitudes por aplicación
 
-Los días de descanso y los cambios de vacaciones se solicitan por la aplicación. 
+Los días de descanso y los cambios de vacaciones se solicitan por la aplicación.
+
+##### *Prueba de aceptación*
+
+- Una solicitud registrada sin estado queda pendiente y aparece en el listado de solicitudes pendientes.
 
 ##### R.N.08. Cambios en las vacaciones
 
 Un cambio de vacaciones solo se anota en el cuadrante si se aprueba.
 
+##### *Prueba de aceptación*
+
+- Un cambio de vacaciones a agosto que está pendiente no aparece en el cuadrante; una vez aceptado, el trabajador aparece en agosto.
+
 ##### R.N.09. Sustitución de vacaciones
 
 Los huecos de los trabajadores que están de vacaciones se cubren con sustitutos contratados.
+
+##### *Prueba de aceptación*
+
+- Si en un mes hay tres trabajadores de vacaciones, el cuadrante indica tres sustitutos para ese mes.
 
 ##### R.N.10. Fichaje obligatorio
 
 Todo trabajador debe fichar su entrada y salida con su propia tarjeta, por imposición legal.
 
+##### *Prueba de aceptación*
+
+- Cada fichaje queda asociado a un único trabajador y a su día trabajado.
+- Un trabajador no puede tener dos fichajes la misma noche.
+- No se puede borrar un trabajador que tiene fichajes.
+
 ##### R.N.11. Faltas injustificadas
 
 La ausencia o salida anticipada injustificada se anota como falta en el estadillo.
 
+##### *Prueba de aceptación*
+
+- Una falta registrada el 10/04/2026 aparece con F en el estadillo de abril y en el listado de faltas.
+
 ##### R.N.12. Códigos del estadillo
 
-Los códigos del estadillo son: V(vacaciones), P(permiso), L(licencia), T(trabajo), D(descanso), F(falta), B(baja).
+Los códigos del estadillo son: V (vacaciones), P (permiso), L (licencia), T (trabajo), D (descanso), F (falta), B (baja).
+
+##### *Prueba de aceptación*
+
+- Cada situación aparece en el estadillo con su código: un día trabajado con T, un descanso con D, una baja con B, etc.
 
 ##### R.N.13. Duración por defecto
 
 Si no se indica la duración de una baja o de una licencia, se entiende que corresponde a un día.
+
+##### *Prueba de aceptación*
+
+- Una baja registrada sin duración empieza y termina el mismo día.
 
 ### 4.2. Mapa de historias de usuario
 
