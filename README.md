@@ -711,7 +711,7 @@ Entre otras opciones barajadas, estaban crear una relación por cada subclase co
 Otra opción fue crear una única relación para toda la jerarquía. Esta opción era la más simple de implementar, pero la que más recursos requería. Al resultar en una relación con una intención muy variada, en la que pocos atributos eran compartidos entre las subclases de las que provenían, preveíamos que la mayoría de estos campos iban a estar vacíos, dándonos una base de datos muy dispersa.
 
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+### 8. Matriz de trazabilidad MC/SQL:
 
 **Tablas**
 
