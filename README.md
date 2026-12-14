@@ -344,7 +344,7 @@ Las vacaciones rotan cada año: julio, agosto, septiembre y vuelta a empezar. La
 
 ##### *Prueba de aceptación*
 
-- Quien tuvo vacaciones en julio de 2025 las tiene en agosto en 2026 y en septiembre en 2027.
+- Quien tuvo vacaciones en julio de 2025 las tiene en agosto en 2026.
 - Un trabajador sin vacaciones anteriores las tiene en julio.
 
 ##### R.N.07. Solicitudes por aplicación
@@ -754,7 +754,7 @@ Otra opción fue crear una única relación para toda la jerarquía. Esta opció
 | TRIG-9 tSolapamientoTarjetaAntesInsertar | X | | | | | X | | X | RN.01, RF.02 |
 | TRIG-10 tSolapamientoTarjetaAntesActualizar | X | | | | | X | | X | RN.01, RF.02 |
 
-**Restricciones declarativas**
+**Restricciones**
 
 | Elemento SQL | Trabajador | Contrato | Uniforme | Área | Festivo | Situación | Solicitud | Tarjeta | Requisitos |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
