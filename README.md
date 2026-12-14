@@ -775,6 +775,14 @@ Otra opción fue crear una única relación para toda la jerarquía. Esta opció
 | CONST-15 Tarjetas: CHECK salida posterior a entrada | | | | | | | | X | RI.10 |
 | CONST-16 Tarjetas: UNIQUE(trabajadorId, situacionId) | X | | | | | X | | X | RI.04 |
 
+## 9. Scripts
+
+- [1.scripts_tablas_restricciones.sql](1.scripts_tablas_restricciones.sql)
+- [2.scripts_funciones_procedimientos.sql](2.scripts_funciones_procedimientos.sql)
+- [3.scripts_cursores_consultas.sql](3.scripts_cursores_consultas.sql)
+- [4.scripts_triggers.sql](4.scripts_triggers.sql)
+- [5.script_poblado_tablas.sql](5.script_poblado_tablas.sql)
+
 ## Referencias
 
 **Material de la asignatura**
