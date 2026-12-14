@@ -360,10 +360,10 @@ Las historias de usuario se organizan atendiendo a las principales actividades d
 | **Planificar la plantilla** | Como responsable de calidad, quiero consultar la asignación de trabajadores por área y turno para comprobar que el personal está correctamente distribuido. | RF.03, RI.01, RI.02, RI.03, RI.04 |
 | **Gestionar permisos** | Como encargado de personal, quiero consultar las fichas de los trabajadores, sus permisos y las solicitudes pendientes para gestionar los permisos y descansos solicitados. | RF.06, RF.07, RI.01, RI.05, RI.06, RI.07, RI.08, RI.09 |
 | **Gestionar vacaciones** | Como responsable de planificación, quiero consultar el cuadrante de vacaciones y las necesidades de sustitución para garantizar la cobertura de los puestos de trabajo. | RF.08, RI.01, RI.08, RI.09 |
-| **Controlar horas** | Como responsable de calidad, quiero consultar los fichajes y las horas acumuladas de los trabajadores para comprobar el cumplimiento de la jornada laboral. | RF.09, RI.04, RI.10 |
+| **Controlar horas** | Como responsable de calidad, quiero consultar los fichajes y las horas acumuladas de los trabajadores para comprobar el cumplimiento de la jornada laboral. | RF.09,RI.01, RI.04, RI.10 |
 | **Controlar asistencia** | Como encargado de personal, quiero consultar las faltas injustificadas y los festivos trabajados por cada empleado para mantener actualizado el control de asistencia. | RF.10, RF.13, RI.03, RI.04, RI.05, RI.10 |
 | **Gestionar uniformes** | Como encargado de material, quiero consultar los uniformes necesarios por tipo de prenda y talla para realizar correctamente los pedidos, incluyendo una previsión para los sustitutos. | RF.11, RI.01, RI.08 |
-| **Gestionar estadillo** | Como encargado de personal, quiero consultar el estadillo mensual con la situación laboral de cada trabajador para preparar el documento que se envía a la oficina. | RF.12, RI.03 |
+| **Gestionar estadillo** | Como encargado de personal, quiero consultar el estadillo mensual con la situación laboral de cada trabajador para preparar el documento que se envía a la oficina. | RF.12, RI.01, RI.03, RI.06, RI.08 |
 
 
 
@@ -446,45 +446,44 @@ También se comprueba que cada uniforme almacena su talla y tipo correspondiente
 
 
 ## 6. Matrices de trazabilidad
-
-| Requisito | Trabajador | Asociación Trabajador | Restricción Trabajador | Área | Asociación Área | Restricción Área | Contrato | Asociación Contrato | Restricción Contrato | Situación | Asociación Situación | Restricción Situación | Solicitud | Asociación Solicitud | Restricción Solicitud | Tarjeta | Asociación Tarjeta | Restricción Tarjeta | Uniforme | Asociación Uniforme | Restricción Uniforme | Festivo | Asociación Festivo | Restricción Festivo | Vacaciones | Asociación Vacaciones | Restricción Vacaciones | Permiso | Asociación Permiso | Restricción Permiso | Baja | Asociación Baja | Restricción Baja | Trabajo | Asociación Trabajo | Restricción Trabajo | Descanso | Asociación Descanso | Restricción Descanso | Falta | Asociación Falta | Restricción Falta | Licencia | Asociación Licencia | Restricción Licencia |
-|-----------|:----------:|:----------------:|:-----------------:|:----:|:----------:|:-----------:|:---------:|:--------------:|:---------------:|:---------:|:---------------:|:----------------:|:---------:|:---------------:|:----------------:|:-------:|:-------------:|:--------------:|:--------:|:--------------:|:---------------:|:-------:|:-------------:|:--------------:|:-----------:|:----------------:|:-----------------:|:--------:|:--------------:|:---------------:|:----:|:----------:|:-----------:|:-------:|:-------------:|:--------------:|:--------:|:--------------:|:---------------:|:-----:|:-----------:|:------------:|:--------:|:--------------:|:---------------:|
-| RF.01 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |
-| RF.02 | X | X | X | X | X | X | | | | X | X | X | | | | | | | | | | | | | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |
-| RF.03 | X | X | X | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | |
-| RF.04 | X | X | X | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | |
-| RF.05 | X | X | X | | | | | | | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | |
-| RF.06 | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | |
-| RF.07 | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | |
-| RF.08 | X | X | X | X | X | X | | | | X | X | X | | | | | | | | | | | | | X | X | X | | | | | | | X | X | X | | | | | | | | | |
-| RF.09 | X | X | X | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | |
-| RF.10 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | |
-| RF.11 | X | X | X | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | |
-| RF.12 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |
-| RF.13 | X | X | X | | | | | | | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | |
-| RI.01 | X | X | X | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| RI.02 | X | X | X | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | |
-| RI.03 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |
-| RI.04 | X | X | X | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | |
-| RI.05 | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | X | X | X | | | | X | X | X | | | | | | | | | |
-| RI.06 | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | |
-| RI.07 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X |
-| RI.08 | X | X | X | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | |
-| RI.09 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| RI.10 | X | X | X | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| RN.01 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |
-| RN.02 | X | X | X | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | |
-| RN.03 | X | X | X | | | | | | | X | X | X | X | X | X | | | | | | | | | | X | X | X | X | X | X | X | X | X | | | | | | | | | | | X | X |
-| RN.04 | X | X | X | | | | | | | X | X | X | | | | | | | | | | X | X | X | | | | X | X | X | | | | X | X | X | | | | | | | | | |
-| RN.05 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X |
-| RN.06 | X | X | X | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | |
-| RN.07 | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| RN.08 | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | |
-| RN.09 | X | X | X | X | X | X | | | | | | | | | | | | | | | | | | | X | X | X | | | | | | | X | X | X | | | | | | | | | |
-| RN.10 | X | X | X | | | | | | | | | | | | | X | X | X | | | | | | | | | | | | | | | | X | X | X | | | | | | | | | |
-| RN.11 | X | X | X | | | | | | | X | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | X | | | |
-| RN.12 | | | | | | | | | | X | X | X | | | | | | | | | | | | | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |
-| RN.13 | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | X | | | | | | | | | | X | | X |
+| Requisito | Trabajador | Asociación Trabajador | Restricción Trabajador | Área | Asociación Área | Restricción Área | Contrato | Asociación Contrato | Restricción Contrato | Situación | Asociación Situación | Restricción Situación | Solicitud | Asociación Solicitud | Restricción Solicitud | Tarjeta | Asociación Tarjeta | Restricción Tarjeta | Uniforme | Asociación Uniforme | Restricción Uniforme | Festivo | Asociación Festivo | Restricción Festivo | Solicitable | Asociación Solicitable | Restricción Solicitable | Vacaciones | Asociación Vacaciones | Restricción Vacaciones | Permiso | Asociación Permiso | Restricción Permiso | Baja | Asociación Baja | Restricción Baja | Trabajo | Asociación Trabajo | Restricción Trabajo | Descanso | Asociación Descanso | Restricción Descanso | Falta | Asociación Falta | Restricción Falta | Licencia | Asociación Licencia | Restricción Licencia | Grado | Asociación Grado | Restricción Grado |
+|-----------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RF.01 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |
+| RF.02 | X | X | X | X | X | X |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |
+| RF.03 | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.04 | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.05 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.06 | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.07 | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.08 | X | X | X | X | X | X |  |  |  | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.09 | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.10 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |
+| RF.11 | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RF.12 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |
+| RF.13 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.01 | X | X | X |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.02 | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.03 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |
+| RI.04 | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.05 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.06 | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.07 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X |
+| RI.08 | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.09 | X | X | X |  |  |  |  |  |  | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RI.10 | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.01 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |
+| RN.02 | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.03 | X | X | X |  |  |  |  |  |  | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.04 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.05 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X |
+| RN.06 | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.07 | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.08 | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.09 | X | X | X | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.10 | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| RN.11 | X | X | X |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |
+| RN.12 |  |  |  |  |  |  |  |  |  | X | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X |  |  |  |
+| RN.13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  | X |  |  |  |  |  |  |  |  |  | X |  | X |  |  |  |
 
 
 ## 7. Modelo relacional en 3FN
