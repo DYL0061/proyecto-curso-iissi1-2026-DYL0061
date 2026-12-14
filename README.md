@@ -1,3 +1,5 @@
+# Gestor de Empleados
+
 ## Miembros del grupo L4-FJO-9
 
 1. Amireh, Marwan
@@ -142,7 +144,7 @@ Como encargado del personal, quiero listar las solicitudes de descanso y de camb
 ##### *Prueba de aceptación*
 
 - Una solicitud pendiente aparece con el trabajador, el tipo y la fecha.
-- Una solicitud aprobada o rechazada no aparece.
+- Una solicitud aceptada o rechazada no aparece.
 - Se debe aplicar la regla de negocio R.N.07 y R.N.08.
 
 #### R.F.08. Consultar el cuadrante de vacaciones y los sustitutos necesarios
@@ -278,12 +280,12 @@ Como responsable de planificación, quiero almacenar las vacaciones de cada trab
 
 ##### R.I.09. Solicitud
 
-Como encargado del personal, quiero almacenar las solicitudes de descanso y de cambio de vacaciones con su estado (pendiente, aprobada o rechazada) para saber como he de gestionarme.
+Como encargado del personal, quiero almacenar las solicitudes de descanso y de cambio de vacaciones con su estado (pendiente, aceptada o rechazada) para saber como he de gestionarme.
 
 ##### *Prueba de aceptación*
 
 - Una solicitud nueva queda pendiente.
-- Se puede cambiar su estado a aprobada o rechazada.
+- Se puede cambiar su estado a aceptada o rechazada.
 
 ##### R.I.10. Tarjeta y fichaje
 
@@ -711,7 +713,7 @@ Entre otras opciones barajadas, estaban crear una relación por cada subclase co
 Otra opción fue crear una única relación para toda la jerarquía. Esta opción era la más simple de implementar, pero la que más recursos requería. Al resultar en una relación con una intención muy variada, en la que pocos atributos eran compartidos entre las subclases de las que provenían, preveíamos que la mayoría de estos campos iban a estar vacíos, dándonos una base de datos muy dispersa.
 
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+## 8. Matriz de trazabilidad MC/SQL (opcional):
 
 **Tablas**
 
