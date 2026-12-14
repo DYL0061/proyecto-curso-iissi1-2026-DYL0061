@@ -7,7 +7,7 @@ DELIMITER //
 CREATE OR REPLACE TRIGGER tContratosFechasAntesInsertar
 BEFORE INSERT ON Contratos
 FOR EACH ROW
-BEGIN
+BEGIN 
 	IF NEW.fechaFin IS NOT NULL AND NEW.fechaFin < NEW.fechaInicio THEN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La fecha de fin del contrato no puede ser anterior a la de inicio';
 	END IF;

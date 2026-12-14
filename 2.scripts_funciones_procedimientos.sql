@@ -391,7 +391,7 @@ BEGIN
 END //
 
 CREATE OR REPLACE FUNCTION fFestivosTrabajados (pTrabajadorId INT, pAnio INT)
-RETURNS INT
+RETURNS INT 
 READS SQL DATA
 BEGIN
 	RETURN (
@@ -404,7 +404,6 @@ BEGIN
 		  AND YEAR(s.fechaInicio) = pAnio
 	);
 END //
-
 
 
 CREATE OR REPLACE FUNCTION fEsFestivo (pFecha DATE)
@@ -442,36 +441,36 @@ FROM (
 
 	UNION ALL
 
-	SELECT sol.trabajadorId, sol.situacionId, 'permiso'
+	SELECT sol.trabajadorId, sol.situacionId, 'permiso' AS tipo
 	FROM Solicitudes sol
 	JOIN Permisos p ON p.situacionId = sol.situacionId
 	WHERE sol.estadoSolicitud = 'aceptado'
 
 	UNION ALL
 
-	SELECT sol.trabajadorId, sol.situacionId, 'baja'
+	SELECT sol.trabajadorId, sol.situacionId, 'baja' AS tipo
 	FROM Solicitudes sol
 	JOIN Bajas b ON b.situacionId = sol.situacionId
 	WHERE sol.estadoSolicitud = 'aceptado'
 
 	UNION ALL
 
-	SELECT trabajadorId, situacionId, 'licencia'
+	SELECT trabajadorId, situacionId, 'licencia' AS tipo
 	FROM TrabajadoresLicencias
 
 	UNION ALL
 
-	SELECT trabajadorId, situacionId, 'falta'
+	SELECT trabajadorId, situacionId, 'falta' AS tipo
 	FROM TrabajadoresFaltas
 
 	UNION ALL
 
-	SELECT trabajadorId, situacionId, 'descanso'
+	SELECT trabajadorId, situacionId, 'descanso' AS tipo
 	FROM TrabajadoresDescansos
 
 	UNION ALL
 
-	SELECT trabajadorId, situacionId, 'trabajo'
+	SELECT trabajadorId, situacionId, 'trabajo' AS tipo
 	FROM Tarjetas
 ) u
 JOIN Situaciones s ON s.situacionId = u.situacionId //
@@ -540,7 +539,7 @@ BEGIN
 		CALL pInsertarSituacion(pFechaInicio, pSituacionId);
 		CALL pInsertarSolicitable(pSituacionId);
 		CALL pInsertarVacaciones(pSituacionId, pMes);
-		CALL pInsertarSolicitud(pDiaSolicitado, pEstado, NULL, pMotivo, pSituacionId, pTrabajadorId);
+		CALL pInsertarSolicitud(pDiaSolicitado, pEstado,NULL, pMotivo, pSituacionId, pTrabajadorId);
 	COMMIT;
 END //
 
@@ -743,7 +742,7 @@ BEGIN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La solicitud no es de un permiso';
 	END IF;
 	IF vEstado <> 'aceptado' THEN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El permiso no está aceptado (R.N.03)';
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El permiso no está aceptado';
 	END IF;
 	IF vDisfrutado IS NOT NULL THEN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El permiso ya se ha disfrutado';
@@ -751,7 +750,7 @@ BEGIN
 
 	SELECT nPermisosPendientes INTO vPendientes FROM Trabajadores WHERE trabajadorId = vTrabajadorId;
 	IF COALESCE(vPendientes, 0) <= 0 THEN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador no tiene permisos pendientes (R.N.04)';
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador no tiene permisos pendientes';
 	END IF;
 
 	START TRANSACTION;
@@ -787,7 +786,7 @@ BEGIN
 	SET vFecha = MAKEDATE(pAnio, 1) + INTERVAL (fNumeroMesVacaciones(vMes) - 1) MONTH;
 
 	CALL pCrearVacaciones(pTrabajadorId, vFecha, vMes, CURDATE(), 'aceptado',
-	                      'Rotación anual de vacaciones (R.N.06)', pSituacionId);
+	                      'Rotación anual de vacaciones', pSituacionId);
 END //
 
 CREATE OR REPLACE PROCEDURE pBorrarTrabajador (
@@ -804,7 +803,7 @@ BEGIN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador no existe';
 	END IF;
 	IF EXISTS (SELECT 1 FROM Tarjetas WHERE trabajadorId = pTrabajadorId) THEN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador tiene fichajes y no se puede borrar (R.N.10)';
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El trabajador tiene fichajes y no se puede borrar';
 	END IF;
 
 	START TRANSACTION;
