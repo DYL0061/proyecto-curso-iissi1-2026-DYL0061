@@ -713,11 +713,8 @@ Entre otras opciones barajadas, estaban crear una relación por cada subclase co
 Otra opción fue crear una única relación para toda la jerarquía. Esta opción era la más simple de implementar, pero la que más recursos requería. Al resultar en una relación con una intención muy variada, en la que pocos atributos eran compartidos entre las subclases de las que provenían, preveíamos que la mayoría de estos campos iban a estar vacíos, dándonos una base de datos muy dispersa.
 
 
-<<<<<<< HEAD
+
 ## 8. Matriz de trazabilidad MC/SQL (opcional):
-=======
-### 8. Matriz de trazabilidad MC/SQL:
->>>>>>> 8172827a1a2d45ed7b4e92bf3d2e273a0da19f2f
 
 **Tablas**
 
@@ -811,7 +808,7 @@ Otra opción fue crear una única relación para toda la jerarquía. Esta opció
 - GitHub: gestión del proyecto y control de versiones.
 
 **Uso de herramientas de IA**
-- Se ha utilizado un asistente de IA (Claude) como apoyo para revisar y corregir el script 2(debido
+- Se ha utilizado un asistente de IA (Claude) como apoyo para revisar y corregir el script 2 (debido
 a su extensión). Todo el contenido ha sido revisado y probado por el grupo.
 
 **Imágenes del glosario**
