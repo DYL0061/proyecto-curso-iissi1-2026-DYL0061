@@ -808,7 +808,7 @@ Otra opción fue crear una única relación para toda la jerarquía. Esta opció
 - GitHub: gestión del proyecto y control de versiones.
 
 **Uso de herramientas de IA**
-- Se ha utilizado un asistente de IA (Claude) como apoyo para revisar y corregir el script 2(debido
+- Se ha utilizado un asistente de IA (Claude) como apoyo para revisar y corregir el script 2 (debido
 a su extensión). Todo el contenido ha sido revisado y probado por el grupo.
 
 **Imágenes del glosario**
