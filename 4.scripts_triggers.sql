@@ -4,6 +4,7 @@ DELIMITER //
 -- 1. Contratos. Comprobar que la fechaFin del contrato es nula o es posterior a la fechaInicio
 -- del contrato
 
+-- R.I.01
 CREATE OR REPLACE TRIGGER tContratosFechasAntesInsertar
 BEFORE INSERT ON Contratos
 FOR EACH ROW
@@ -13,6 +14,7 @@ BEGIN
 	END IF;
 END //
 
+-- R.I.01
 CREATE OR REPLACE TRIGGER tContratosFechasAntesActualizar
 BEFORE UPDATE ON Contratos
 FOR EACH ROW
@@ -25,6 +27,7 @@ END //
 -- 2. Tarjetas. Comprobar que la fecha y hora de salida es posterior a la de entrada
 -- y evitar que se solapen dos turnos del mismo trabajador
 
+-- R.I.04, R.I.10, R.N.10
 CREATE OR REPLACE TRIGGER tTarjetasValidacionAntesInsertar
 BEFORE INSERT ON Tarjetas
 FOR EACH ROW
@@ -45,6 +48,7 @@ BEGIN
 	END IF;
 END //
 
+-- R.I.04, R.I.10, R.N.10
 CREATE OR REPLACE TRIGGER tTarjetasValidacionAntesActualizar
 BEFORE UPDATE ON Tarjetas
 FOR EACH ROW
@@ -67,6 +71,7 @@ END //
 
 -- 3. Trabajadores. Evitar contadores de permisos negativos
 
+-- R.I.06, R.N.04
 CREATE OR REPLACE TRIGGER tTrabajadoresPermisosAntesInsertar
 BEFORE INSERT ON Trabajadores
 FOR EACH ROW
@@ -76,6 +81,7 @@ BEGIN
 	END IF;
 END //
 
+-- R.I.06, R.N.04
 CREATE OR REPLACE TRIGGER tTrabajadoresPermisosAntesActualizar
 BEFORE UPDATE ON Trabajadores
 FOR EACH ROW
@@ -87,6 +93,7 @@ END //
 
 -- 4. Solicitudes. Un permiso no puede tener diaDisfrutado si no está aceptado
 
+-- R.I.06, R.N.03
 CREATE OR REPLACE TRIGGER tSolicitudesPermisoAntesInsertar
 BEFORE INSERT ON Solicitudes
 FOR EACH ROW
@@ -96,6 +103,7 @@ BEGIN
 	END IF;
 END //
 
+-- R.I.06, R.N.03
 CREATE OR REPLACE TRIGGER tSolicitudesPermisoAntesActualizar
 BEFORE UPDATE ON Solicitudes
 FOR EACH ROW
@@ -108,6 +116,7 @@ END //
 
 -- 5. Solapamiento de Situaciones. Evitar que un trabajador tenga dos situaciones el mismo día 
 
+-- R.I.03, R.N.01, R.F.02
 CREATE OR REPLACE TRIGGER tSolapamientoTarjetaAntesInsertar
 BEFORE INSERT ON Tarjetas
 FOR EACH ROW
@@ -117,6 +126,7 @@ BEGIN
 	END IF;
 END //
 
+-- R.I.03, R.N.01, R.F.02
 CREATE OR REPLACE TRIGGER tSolapamientoTarjetaAntesActualizar
 BEFORE UPDATE ON Tarjetas
 FOR EACH ROW

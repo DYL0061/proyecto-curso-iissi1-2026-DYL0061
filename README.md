@@ -706,15 +706,12 @@ TrabajosAreas(
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-
 Para la transformación de nuestro modelo conceptual en un modelo relacional, hemos optado por crear una relación para cada clase dentro de las jerarquías.<br>
 Esta metodología es la que nos ofrece un mejor control y seguimiento de la información dentro de nuestra base de datos. Al compartir el mismo ID la clase principal que las subclases, se facilita la búsqueda de información. Y al estar cada una encapsulada, las demás relaciones podrán estar unidas únicamente a la información necesaria, y obviar el resto, evitando errores.<br>
 Entre otras opciones barajadas, estaban crear una relación por cada subclase concreta, la cual descartamos por tener jerarquías anidadas. Con esta simplificación, resultaba más costoso poder acceder y trabajar con clases intermedias, y de estas dependían muchas otras relaciones.<br>
 Otra opción fue crear una única relación para toda la jerarquía. Esta opción era la más simple de implementar, pero la que más recursos requería. Al resultar en una relación con una intención muy variada, en la que pocos atributos eran compartidos entre las subclases de las que provenían, preveíamos que la mayoría de estos campos iban a estar vacíos, dándonos una base de datos muy dispersa.
 
-
-
-## 8. Matriz de trazabilidad MC/SQL (opcional):
+## 8. Matriz de trazabilidad MC/SQL
 
 **Tablas**
 
@@ -808,8 +805,7 @@ Otra opción fue crear una única relación para toda la jerarquía. Esta opció
 - GitHub: gestión del proyecto y control de versiones.
 
 **Uso de herramientas de IA**
-- Se ha utilizado un asistente de IA (Claude) como apoyo para revisar y corregir el script 2 (debido
-a su extensión). Todo el contenido ha sido revisado y probado por el grupo.
+- Se ha utilizado un asistente de IA (Claude) como apoyo para generar código, concretamente del script de funciones y procedimientos, así como para la inserción de datos en el script de poblado de tablas (Scripts 2 y 5). Además, se ha empleado inteligencia artificial como herramienta para refactorizar y consultar la documentación.
 
 **Imágenes del glosario**
 - Unsplash (https://unsplash.com), iStock, Freepik y otras fuentes web, enlazadas en cada imagen del glosario.
