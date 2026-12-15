@@ -2,6 +2,7 @@
 
 DELIMITER //
 
+-- R.I.01, R.I.06, R.N.04
 CREATE OR REPLACE PROCEDURE pInsertarTrabajador (
 	IN pNombre VARCHAR(100),
 	IN pApellidos VARCHAR(150),
@@ -22,6 +23,7 @@ BEGIN
 	);
 END //
 
+-- R.I.01
 CREATE OR REPLACE PROCEDURE pInsertarContrato (
 	IN pFechaInicio DATE,
 	IN pFechaFin DATE,
@@ -32,6 +34,7 @@ BEGIN
 	VALUES (pFechaInicio, pFechaFin, pTrabajadorId);
 END //
 
+-- R.I.01, R.F.11
 CREATE OR REPLACE PROCEDURE pInsertarUniforme (
 	IN pTalla VARCHAR(20),
 	IN pTipoUniforme VARCHAR(20),
@@ -42,6 +45,7 @@ BEGIN
 	VALUES (pTalla, pTipoUniforme, pTrabajadorId);
 END //
 
+-- R.I.02, R.N.02
 CREATE OR REPLACE PROCEDURE pInsertarArea (
 	IN pNombre VARCHAR(100),
 	IN pNTrabajadoresNecesarios INT
@@ -51,6 +55,7 @@ BEGIN
 	VALUES (pNombre, pNTrabajadoresNecesarios);
 END //
 
+-- R.I.05
 CREATE OR REPLACE PROCEDURE pInsertarFestivo (
 	IN pNombre VARCHAR(150),
 	IN pDia DATE
@@ -60,6 +65,7 @@ BEGIN
 	VALUES (pNombre, pDia);
 END //
 
+-- R.I.07, R.N.05
 CREATE OR REPLACE PROCEDURE pInsertarGrado (
 	IN pNumero INT,
 	IN pDuracion INT
@@ -69,6 +75,7 @@ BEGIN
 	VALUES (pNumero, pDuracion);
 END //
 
+-- R.I.03, R.N.01
 CREATE OR REPLACE PROCEDURE pInsertarSituacion (
 	IN pFechaInicio DATE,
 	OUT pSituacionId INT
@@ -79,6 +86,7 @@ BEGIN
 	SET pSituacionId = LAST_INSERT_ID();
 END //
 
+-- R.I.09, R.N.03
 CREATE OR REPLACE PROCEDURE pInsertarSolicitable (
 	IN pSituacionId INT
 )
@@ -87,6 +95,7 @@ BEGIN
 	VALUES (pSituacionId);
 END //
 
+-- R.I.08
 CREATE OR REPLACE PROCEDURE pInsertarVacaciones (
 	IN pSituacionId INT,
 	IN pMes VARCHAR(20)
@@ -96,6 +105,7 @@ BEGIN
 	VALUES (pSituacionId, pMes);
 END //
 
+-- R.I.05, R.I.06
 CREATE OR REPLACE PROCEDURE pInsertarPermiso (
 	IN pSituacionId INT,
 	IN pFestivoId INT
@@ -105,6 +115,7 @@ BEGIN
 	VALUES (pSituacionId, pFestivoId);
 END //
 
+-- R.I.03, R.N.13
 CREATE OR REPLACE PROCEDURE pInsertarBaja (
 	IN pSituacionId INT,
 	IN pDuracion INT
@@ -114,6 +125,7 @@ BEGIN
 	VALUES (pSituacionId, COALESCE(pDuracion, DEFAULT(duracion)));
 END //
 
+-- R.I.03
 CREATE OR REPLACE PROCEDURE pInsertarDescanso (
 	IN pSituacionId INT
 )
@@ -122,6 +134,7 @@ BEGIN
 	VALUES (pSituacionId);
 END //
 
+-- R.I.03, R.N.11
 CREATE OR REPLACE PROCEDURE pInsertarFalta (
 	IN pSituacionId INT
 )
@@ -130,6 +143,7 @@ BEGIN
 	VALUES (pSituacionId);
 END //
 
+-- R.I.07, R.N.05
 CREATE OR REPLACE PROCEDURE pInsertarLicencia (
 	IN pSituacionId INT,
 	IN pMotivo TEXT,
@@ -140,6 +154,7 @@ BEGIN
 	VALUES (pSituacionId, pMotivo, pGradoId);
 END //
 
+-- R.I.03, R.I.05
 CREATE OR REPLACE PROCEDURE pInsertarTrabajo (
 	IN pSituacionId INT,
 	IN pFestivoId INT
@@ -149,6 +164,7 @@ BEGIN
 	VALUES (pSituacionId, pFestivoId);
 END //
 
+-- R.I.09, R.N.07
 CREATE OR REPLACE PROCEDURE pInsertarSolicitud (
 	IN pDiaSolicitado DATE,
 	IN pEstadoSolicitud VARCHAR(20),
@@ -169,6 +185,7 @@ BEGIN
 	);
 END //
 
+-- R.I.04, R.I.10, R.N.10
 CREATE OR REPLACE PROCEDURE pInsertarTarjeta (
 	IN pFechaEntrada DATE,
 	IN pFechaSalida DATE,
@@ -183,6 +200,7 @@ BEGIN
 	VALUES (pFechaEntrada, pFechaSalida, pHoraEntrada, pHoraSalida, pSituacionId, pTrabajadorId, pAreaId);
 END //
 
+-- R.I.03, R.N.11
 CREATE OR REPLACE PROCEDURE pInsertarTrabajadorFalta (
 	IN pTrabajadorId INT,
 	IN pSituacionId INT
@@ -192,6 +210,7 @@ BEGIN
 	VALUES (pTrabajadorId, pSituacionId);
 END //
 
+-- R.I.03
 CREATE OR REPLACE PROCEDURE pInsertarTrabajadorDescanso (
 	IN pTrabajadorId INT,
 	IN pSituacionId INT
@@ -201,6 +220,7 @@ BEGIN
 	VALUES (pTrabajadorId, pSituacionId);
 END //
 
+-- R.I.07
 CREATE OR REPLACE PROCEDURE pInsertarTrabajadorLicencia (
 	IN pTrabajadorId INT,
 	IN pSituacionId INT
@@ -210,6 +230,7 @@ BEGIN
 	VALUES (pTrabajadorId, pSituacionId);
 END //
 
+-- R.I.04
 CREATE OR REPLACE PROCEDURE pInsertarTrabajoArea (
 	IN pSituacionId INT,
 	IN pAreaId INT
@@ -224,6 +245,7 @@ END //
 
 -- Funciones
 
+-- R.I.03, R.F.07
 CREATE OR REPLACE FUNCTION fTipoSituacion (pSituacionId INT)
 RETURNS VARCHAR(20)
 READS SQL DATA
@@ -240,6 +262,7 @@ BEGIN
 	END;
 END //
 
+-- R.I.07, R.I.08, R.N.05, R.N.13, R.F.12
 CREATE OR REPLACE FUNCTION fFechaFinSituacion (pSituacionId INT)
 RETURNS DATE
 READS SQL DATA
@@ -280,6 +303,7 @@ BEGIN
 END //
 
 
+-- R.N.12, R.F.12
 CREATE OR REPLACE FUNCTION fCodigoEstadillo (pTipo VARCHAR(20))
 RETURNS CHAR(1)
 DETERMINISTIC
@@ -296,6 +320,7 @@ BEGIN
 	END;
 END //
 
+-- R.N.06, R.F.08
 CREATE OR REPLACE FUNCTION fMesSiguienteVacaciones (pMes VARCHAR(20))
 RETURNS VARCHAR(20)
 DETERMINISTIC
@@ -308,6 +333,7 @@ BEGIN
 	END;
 END //
 
+-- R.F.08
 CREATE OR REPLACE FUNCTION fNumeroMesVacaciones (pMes VARCHAR(20))
 RETURNS INT
 DETERMINISTIC
@@ -320,6 +346,7 @@ BEGIN
 	END;
 END //
 
+-- R.N.06, R.N.08, R.F.08
 CREATE OR REPLACE FUNCTION fMesVacaciones (pTrabajadorId INT, pAnio INT)
 RETURNS VARCHAR(20)
 READS SQL DATA
@@ -361,6 +388,7 @@ END //
 
 
 
+-- R.N.09, R.F.08
 CREATE OR REPLACE FUNCTION fSustitutosNecesarios (pMes VARCHAR(20), pAnio INT)
 RETURNS INT
 READS SQL DATA
@@ -376,6 +404,7 @@ BEGIN
 	);
 END //
 
+-- R.I.10, R.F.09
 CREATE OR REPLACE FUNCTION fHorasTrabajadas (pTrabajadorId INT, pDesde DATE, pHasta DATE)
 RETURNS DECIMAL(8,2)
 READS SQL DATA
@@ -390,6 +419,7 @@ BEGIN
 	);
 END //
 
+-- R.N.04, R.F.13
 CREATE OR REPLACE FUNCTION fFestivosTrabajados (pTrabajadorId INT, pAnio INT)
 RETURNS INT 
 READS SQL DATA
@@ -406,6 +436,7 @@ BEGIN
 END //
 
 
+-- R.I.05, R.F.05
 CREATE OR REPLACE FUNCTION fEsFestivo (pFecha DATE)
 RETURNS BOOLEAN
 READS SQL DATA
@@ -423,6 +454,7 @@ BEGIN
 	END IF;
 END //
 
+-- R.I.03, R.N.01, R.F.01, R.F.02, R.F.05, R.F.12
 CREATE OR REPLACE VIEW vSituacionesTrabajador AS
 SELECT
 	u.trabajadorId,
@@ -475,6 +507,7 @@ FROM (
 ) u
 JOIN Situaciones s ON s.situacionId = u.situacionId //
 
+-- R.I.03, R.N.01, R.F.01, R.F.02, R.F.05
 CREATE OR REPLACE FUNCTION fSituacionTrabajadorDia (pTrabajadorId INT, pFecha DATE)
 RETURNS VARCHAR(20)
 READS SQL DATA
@@ -520,6 +553,7 @@ END //
 
 -- Procedimientos de creación
 
+-- R.I.08, R.I.09, R.N.03, R.N.08
 CREATE OR REPLACE PROCEDURE pCrearVacaciones (
 	IN pTrabajadorId INT,
 	IN pFechaInicio DATE,
@@ -543,6 +577,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.06, R.I.09, R.N.03
 CREATE OR REPLACE PROCEDURE pCrearPermiso (
 	IN pTrabajadorId INT,
 	IN pFechaInicio DATE,
@@ -567,6 +602,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.03, R.N.03, R.N.13
 CREATE OR REPLACE PROCEDURE pCrearBaja (
 	IN pTrabajadorId INT,
 	IN pFechaInicio DATE,
@@ -590,6 +626,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.07, R.N.05
 CREATE OR REPLACE PROCEDURE pCrearLicencia (
 	IN pTrabajadorId INT,
 	IN pFechaInicio DATE,
@@ -610,6 +647,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.03
 CREATE OR REPLACE PROCEDURE pCrearDescanso (
 	IN pTrabajadorId INT,
 	IN pFecha DATE,
@@ -628,6 +666,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.03, R.N.11
 CREATE OR REPLACE PROCEDURE pCrearFalta (
 	IN pTrabajadorId INT,
 	IN pFecha DATE,
@@ -646,6 +685,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.03, R.I.05
 CREATE OR REPLACE PROCEDURE pCrearTrabajo (
 	IN pFecha DATE,
 	IN pFestivoId INT,
@@ -663,6 +703,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.04, R.I.10, R.N.10
 CREATE OR REPLACE PROCEDURE pRegistrarFichaje (
 	IN pTrabajadorId INT,
 	IN pSituacionId INT,
@@ -690,6 +731,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.09, R.N.07, R.N.08
 CREATE OR REPLACE PROCEDURE pResolverSolicitud (
 	IN pSolicitudId INT,
 	IN pEstado VARCHAR(20)
@@ -712,6 +754,7 @@ BEGIN
 	UPDATE Solicitudes SET estadoSolicitud = pEstado WHERE solicitudId = pSolicitudId;
 END //
 
+-- R.I.06, R.N.03, R.N.04
 CREATE OR REPLACE PROCEDURE pDisfrutarPermiso (
 	IN pSolicitudId INT,
 	IN pDia DATE
@@ -762,6 +805,7 @@ BEGIN
 	COMMIT;
 END //
 
+-- R.I.08, R.N.06, R.F.08
 CREATE OR REPLACE PROCEDURE pAsignarVacacionesRotativas (
 	IN pTrabajadorId INT,
 	IN pAnio INT,
@@ -789,6 +833,7 @@ BEGIN
 	                      'Rotación anual de vacaciones', pSituacionId);
 END //
 
+-- R.I.01, R.N.10
 CREATE OR REPLACE PROCEDURE pBorrarTrabajador (
 	IN pTrabajadorId INT
 )
